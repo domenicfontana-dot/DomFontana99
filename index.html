@@ -514,26 +514,40 @@
     return null;
   }
 
+  // calc() is the "glue" that runs on every input change. It does three things in order:
+  //   (1) READ the numbers off the page, (2) COMPUTE by calling model(), (3) WRITE results back.
+  // None of the tax math lives here — that's all in model() and its helpers above.
   function calc() {
-    const profit = parseMoney($('profit'));
-    const pct    = parseInt($('salaryPct').value, 10);
-    const opt    = readOpts();
-    const r = model(profit, pct, filing, opt);
+    // ---- (1) READ: pull the current inputs off the page ----
+    const profit = parseMoney($('profit'));     // strips "$" and commas → a number
+    const pct    = parseInt($('salaryPct').value, 10);  // the salary slider, 20–80
+    const opt    = readOpts();                  // costs + state assumptions, bundled into one object
+
+    // ---- (2) COMPUTE: one call runs BOTH the LLC and S Corp scenarios ----
+    const r = model(profit, pct, filing, opt);  // r holds every number we need to display
+
+    // do any state assumptions exist? (controls whether we show the state rows at all)
     const hasState = opt.stateRate > 0 || opt.entityRate > 0 || opt.entityMin > 0 || opt.llcFee > 0;
 
+    // ---- (3) WRITE: everything below just pushes numbers from r back into the HTML ----
+
+    // salary slider read-out (e.g. "40% of profit", "$60,000" wages)
     $('salaryPctPill').textContent = pct + '%';
     $('salaryPctHint').textContent = pct + '% of profit';
     $('salaryDollars').textContent = fmt(r.salary);
     $('distrDollars').textContent  = fmt(r.distributions);
+    // nudge the user if the salary looks unreasonably low (IRS audit risk)
     $('salaryWarn').classList.toggle('show', pct < 30 && profit > 0);
 
+    // the big hero number + its plain-English explanation
     const hero = $('heroSavings');
-    hero.textContent = fmtS(r.netSavings);
-    hero.classList.toggle('negative', r.netSavings < 0);
+    hero.textContent = fmtS(r.netSavings);              // fmtS adds a "−" sign if negative
+    hero.classList.toggle('negative', r.netSavings < 0); // turns it red when it's a loss
     if (profit === 0) $('heroNote').textContent = 'Enter a profit amount to see the estimate.';
     else if (r.netSavings > 0) $('heroNote').textContent = 'After federal income tax, the QBI deduction, state tax, payroll and the extra return, an S Corp election could keep about ' + fmt(r.netSavings) + ' in the owner’s pocket each year.';
     else $('heroNote').textContent = 'At this profit level the costs and tax offsets outweigh the payroll savings. The election usually pays off once profit climbs above the break-even point below.';
 
+    // break-even: re-run the model at many profit levels to find where savings first turn positive
     const be = findBreakeven(pct, filing, opt);
     if (be === null) $('breakevenMain').innerHTML = 'No break-even within range at these assumptions.';
     else {
@@ -541,12 +555,14 @@
       $('breakevenMain').innerHTML = 'Break-even: the S Corp starts saving money at about <b>' + fmt(be) + '</b> of profit.' + here;
     }
 
-    const maxTax = Math.max(r.llcTotal, r.scorpTotal, 1);
+    // the two comparison bars: width is each total tax as a % of the larger of the two
+    const maxTax = Math.max(r.llcTotal, r.scorpTotal, 1);  // the "1" guards against divide-by-zero
     $('barLLC').style.width = (r.llcTotal/maxTax*100) + '%';
     $('barScorp').style.width = (r.scorpTotal/maxTax*100) + '%';
     $('barLLCval').textContent = 'LLC · ' + fmt(r.llcTotal);
     $('barScorpval').textContent = 'S Corp · ' + fmt(r.scorpTotal);
 
+    // the two detail columns (LLC on the left, S Corp on the right)
     $('llcTotal').innerHTML = fmt(r.llcTotal) + ' <small>total tax</small>';
     $('llcSE').textContent = fmt(r.llcSE);
     $('llcInc').textContent = fmt(r.llcIncomeTax);
@@ -557,12 +573,13 @@
     $('scorpInc').textContent = fmt(r.scorpIncomeTax);
     $('scorpState').textContent = fmt(r.scorpState);
     $('scorpDistr').textContent = fmt(r.distributions);
-    $('llcStateRow').classList.toggle('hide', !hasState);
+    $('llcStateRow').classList.toggle('hide', !hasState);   // hide state line if no state set
     $('scorpStateRow').classList.toggle('hide', !hasState);
 
+    // the reconciled breakdown: payroll saved + income-tax delta + state delta − costs = net
     $('payrollSaved').textContent = fmt(r.payrollSaved);
     $('incomeDiff').textContent = fmtS(r.incomeDiff);
-    $('incomeRow').classList.toggle('subtract', r.incomeDiff < 0);
+    $('incomeRow').classList.toggle('subtract', r.incomeDiff < 0);  // red if it eats into savings
     $('incomeSub').textContent = r.incomeDiff < 0 ? 'S Corp pays slightly more income tax (smaller QBI deduction)' : 'S Corp also lowers income tax';
     $('stateRow').style.display = hasState ? '' : 'none';
     $('stateDiff').textContent = fmtS(r.stateDiff);
@@ -570,21 +587,20 @@
     $('costs').textContent = '−' + fmt(r.compliance);
     const net = $('netSavings'); net.textContent = fmtS(r.netSavings); net.classList.toggle('negative', r.netSavings < 0);
 
-    // retirement
+    // retirement panel: Solo 401(k) capacity under each structure (informational, not in the net)
     $('llc401kTotal').innerHTML   = fmt(r.llc401kTotal) + '<small>max total contribution</small>';
     $('llc401kDef').textContent   = fmt(r.llc401kDef);
     $('llc401kEmp').textContent   = fmt(r.llc401kEmp);
     $('scorp401kTotal').innerHTML = fmt(r.scorp401kTotal) + '<small>max total contribution</small>';
     $('scorp401kDef').textContent = fmt(r.scorp401kDef);
     $('scorp401kEmp').textContent = fmt(r.scorp401kEmp);
-    const diff401 = r.llc401kTotal - r.scorp401kTotal;
+    const diff401 = r.llc401kTotal - r.scorp401kTotal;  // who can stash more?
     if (Math.abs(diff401) < 500) $('retireNote').textContent = 'At this salary the retirement capacity is similar under both structures.';
     else if (diff401 > 0) $('retireNote').innerHTML = 'The LLC allows about <b>' + fmt(diff401) + '</b> more in retirement contributions here. Raising the S Corp salary increases its 401(k) room — but reduces the payroll-tax savings. It’s a balance worth modeling with the client.';
     else $('retireNote').innerHTML = 'The S Corp allows about <b>' + fmt(-diff401) + '</b> more retirement room at this salary level.';
 
+    // high-income QBI note: show it only once taxable income crosses the wage-limit threshold
     $('qbiThreshNote').textContent = fmt(QBI_THRESHOLD[filing]);
-
-    // high-income QBI note (limits are modeled; this just explains the effect)
     const overThreshold = Math.max(r.llcTaxable, r.scorpTaxable) > QBI_THRESHOLD[filing];
     $('hiWarn').classList.toggle('show', overThreshold && profit > 0);
     $('hiWarnThresh').textContent = fmt(QBI_THRESHOLD[filing]);
