@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>S Corp Savings Estimator — LLC vs. S Corporation</title>
+<title>S Corp Savings Estimator â LLC vs. S Corporation</title>
 <style>
   :root {
     --navy: #0f2942; --navy-2: #16385c; --teal: #1ab7a8; --teal-dark: #128577;
@@ -57,7 +57,7 @@
   details.adv { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 14px; }
   details.adv summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--teal-dark); list-style: none; display: flex; align-items: center; gap: 6px; }
   details.adv summary::-webkit-details-marker { display: none; }
-  details.adv summary::before { content: "⚙"; font-size: 13px; }
+  details.adv summary::before { content: "â"; font-size: 13px; }
   details.adv[open] summary { margin-bottom: 14px; }
   .small-field { margin-bottom: 13px; }
   .small-field label { font-size: 12.5px; font-weight: 600; display: block; margin-bottom: 6px; color: var(--ink); }
@@ -162,14 +162,12 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <div class="mark"><span id="markText">S</span></div>
+      <img src="fontana-group-logo.png" alt="The Fontana Group" style="height:54px;width:auto;display:block;" />
       <div>
-        <h1>S&nbsp;Corp Savings Estimator</h1>
-        <p class="sub">Sole-member LLC&nbsp;→&nbsp;S&nbsp;Corporation election · total-tax comparison</p>
-        <p class="firmline" id="firmline"></p>
+        <h1>S&nbsp;Corp Savings&nbsp;Estimator</h1>
+        <p class="sub">Sole-member LLC&nbsp;&rarr;&nbsp;S&nbsp;Corporation election&nbsp;&middot;&nbsp;total-tax comparison</p>
       </div>
-    </div>
-    <div class="badge">2025 figures · SS wage base <b>$176,100</b></div>
+    <div class="badge">2025 figures Â· SS wage base <b>$176,100</b></div>
   </div>
 </header>
 
@@ -207,18 +205,19 @@
           <input type="range" id="salaryPct" min="20" max="80" step="1" value="40" />
           <div class="pct-pill" id="salaryPctPill">40%</div>
         </div>
-        <div class="salary-readout">W-2 wages: <b id="salaryDollars">$60,000</b> &nbsp;·&nbsp; Distributions: <b id="distrDollars">$90,000</b></div>
-        <div class="salary-warn" id="salaryWarn">⚠ A very low salary increases IRS audit risk — the wage must be reasonable for the work performed.</div>
+        <div class="salary-readout">W-2 wages: <b id="salaryDollars">$60,000</b> &nbsp;Â·&nbsp; Distributions: <b id="distrDollars">$90,000</b></div>
+        <div class="salary-warn" id="salaryWarn">â  A very low salary increases IRS audit risk â the wage must be reasonable for the work performed.</div>
       </div>
 
       <div class="field">
         <label for="state">State</label>
         <select class="text-input" id="state">
-          <option value="none">No state income tax (TX, FL, WA…)</option>
+          <option value="none">No state income tax (TX, FL, WAâ¦)</option>
           <option value="ca">California</option>
           <option value="ny">New York</option>
           <option value="il">Illinois</option>
-          <option value="custom">Custom…</option>
+          <option value="pa">Pennsylvania</option>
+          <option value="custom">Customâ¦</option>
         </select>
       </div>
 
@@ -228,7 +227,7 @@
         <div class="section-sub">Branding</div>
         <div class="small-field"><label for="firmName">Your firm name</label><input type="text" class="text-input" id="firmName" placeholder="e.g. Fontana Advisory Group" /></div>
         <div class="small-field"><label for="clientName">Prepared for (client)</label><input type="text" class="text-input" id="clientName" placeholder="e.g. Jane's Design Studio LLC" /></div>
-        <div class="small-field"><label for="contact">Contact line (shown on print)</label><input type="text" class="text-input" id="contact" placeholder="e.g. you@firm.com · (555) 123-4567" /></div>
+        <div class="small-field"><label for="contact">Contact line (shown on print)</label><input type="text" class="text-input" id="contact" placeholder="e.g. you@firm.com Â· (555) 123-4567" /></div>
 
         <div class="section-sub">State tax assumptions</div>
         <div class="two-col">
@@ -242,7 +241,7 @@
 
         <div class="section-sub">S Corp compliance costs</div>
         <div class="small-field"><label for="payroll">Payroll service (annual)</label><div class="money-input small-money"><span class="sym">$</span><input type="text" id="payroll" inputmode="numeric" value="800" /></div></div>
-        <div class="small-field"><label for="taxprep">Extra tax prep — 1120-S (annual)</label><div class="money-input small-money"><span class="sym">$</span><input type="text" id="taxprep" inputmode="numeric" value="1,200" /></div></div>
+        <div class="small-field"><label for="taxprep">Extra tax prep â 1120-S (annual)</label><div class="money-input small-money"><span class="sym">$</span><input type="text" id="taxprep" inputmode="numeric" value="1,200" /></div></div>
       </details>
     </div>
 
@@ -250,7 +249,7 @@
     <div class="card">
       <div class="results-head">
         <h2>Estimated annual benefit</h2>
-        <button class="print-btn" onclick="window.print()">⎙ Print / Save PDF</button>
+        <button class="print-btn" onclick="window.print()">â Print / Save PDF</button>
       </div>
 
       <p class="prepared-for" id="preparedFor"></p>
@@ -264,15 +263,15 @@
       <div class="hi-warn" id="hiWarn">
         <b>QBI wage limits are now in play.</b> Above <span id="hiWarnThresh">$197,300</span> of taxable income the 20% QBI deduction
         is capped at 50% of the business's W-2 wages<span id="hiWarnSSTB"></span>. A sole-prop LLC pays itself no W-2 wages, so its
-        deduction shrinks — while the S Corp's salary <i>counts</i> as wages and preserves more of it. This is modeled in the
+        deduction shrinks â while the S Corp's salary <i>counts</i> as wages and preserves more of it. This is modeled in the
         numbers below and often makes the S Corp <b>more</b> favorable at higher income.
       </div>
 
       <div class="breakeven">
-        <div class="be-icon">⤴</div>
+        <div class="be-icon">â¤´</div>
         <div>
           <div id="breakevenMain"></div>
-          <div class="be-sub">Below this, payroll &amp; filing costs outweigh the tax savings — at your current salary % and assumptions.</div>
+          <div class="be-sub">Below this, payroll &amp; filing costs outweigh the tax savings â at your current salary % and assumptions.</div>
         </div>
       </div>
 
@@ -309,20 +308,20 @@
         <div class="row"><div class="lbl">Payroll-tax saved<small>SE tax avoided on distributions</small></div><div class="amt" id="payrollSaved">$0</div></div>
         <div class="row" id="incomeRow"><div class="lbl">Income-tax difference<small id="incomeSub">change in federal income tax</small></div><div class="amt" id="incomeDiff">$0</div></div>
         <div class="row" id="stateRow"><div class="lbl">State-tax difference<small id="stateSub">incl. S Corp entity / franchise tax</small></div><div class="amt" id="stateDiff">$0</div></div>
-        <div class="row subtract"><div class="lbl">Less: S Corp compliance costs<small>payroll service + 1120-S prep</small></div><div class="amt" id="costs">−$0</div></div>
+        <div class="row subtract"><div class="lbl">Less: S Corp compliance costs<small>payroll service + 1120-S prep</small></div><div class="amt" id="costs">â$0</div></div>
         <div class="row total"><div class="lbl">Net annual savings</div><div class="amt" id="netSavings">$0</div></div>
       </div>
 
       <!-- retirement -->
       <div class="retire">
-        <h3>Retirement leverage — Solo 401(k) capacity</h3>
+        <h3>Retirement leverage â Solo 401(k) capacity</h3>
         <p class="sub">A lower salary saves payroll tax but <b>shrinks</b> how much an S Corp can contribute (employer share is capped at 25% of wages). The LLC's employer contribution is based on net profit.</p>
         <div class="retire-grid">
           <div class="retire-box">
             <div class="rb-tag">Sole-member LLC</div>
             <div class="rb-big" id="llc401kTotal">$0<small>max total contribution</small></div>
             <div class="rb-line"><span>Employee deferral</span><b id="llc401kDef">$0</b></div>
-            <div class="rb-line"><span>Employer (≈20% of net)</span><b id="llc401kEmp">$0</b></div>
+            <div class="rb-line"><span>Employer (â20% of net)</span><b id="llc401kEmp">$0</b></div>
           </div>
           <div class="retire-box">
             <div class="rb-tag">S Corporation</div>
@@ -338,10 +337,10 @@
         <b>How this works:</b> A sole-member LLC pays 15.3% self-employment (SE) tax on <b>all</b> profit. An S Corp splits profit into a
         <b>reasonable W-2 salary</b> (subject to FICA) and <b>distributions</b> (no FICA). This tool models federal income tax with the
         20% QBI deduction, optional state income/entity tax, payroll &amp; filing costs, and your Solo 401(k) capacity under each structure.
-        The income-tax line often slightly <i>offsets</i> the payroll savings because the LLC earns a larger QBI and ½-SE-tax deduction.<br><br>
+        The income-tax line often slightly <i>offsets</i> the payroll savings because the LLC earns a larger QBI and Â½-SE-tax deduction.<br><br>
         <b>Estimate only.</b> Uses 2025 rates and the standard deduction, and assumes the business is the household's only income. State figures are
         simplified flat effective rates. It simplifies the QBI wage/SSTB limits that apply above <span id="qbiThreshNote">$197,300</span> of taxable income
-        and the 0.9% additional Medicare surtax. The IRS requires the salary be <b>reasonable</b> for the work performed. Not tax or legal advice —
+        and the 0.9% additional Medicare surtax. The IRS requires the salary be <b>reasonable</b> for the work performed. Not tax or legal advice â
         confirm with a qualified CPA before electing.
       </div>
     </div>
@@ -349,7 +348,7 @@
 
   <footer>
     <span id="footerContact"></span>
-    <div>Estimates based on 2025 IRS figures · client-education tool</div>
+    <div>Estimates based on 2025 IRS figures Â· client-education tool</div>
   </footer>
 </div>
 
@@ -370,6 +369,7 @@
     ca:     [9.3,  1.5,  800,  800],   // CA: 1.5% S-corp tax ($800 min); LLC also $800 + fee
     ny:     [6.85, 0,    25,   25],
     il:     [4.95, 1.5,  0,    0],     // IL personal property replacement tax 1.5% on S-corp income
+    pa:     [3.07, 0,      0,     0],    // PA: 3.07% flat income tax; no entity-level tax
     custom: null
   };
 
@@ -380,7 +380,7 @@
 
   const $ = id => document.getElementById(id);
   const fmt  = n => '$' + Math.round(n).toLocaleString('en-US');
-  const fmtS = n => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
+  const fmtS = n => (n < 0 ? 'â' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
   const parseMoney = el => { const v = parseFloat(String(el.value).replace(/[^0-9.]/g, '')); return isNaN(v) ? 0 : v; };
   function attachMoneyFormat(el) {
     el.addEventListener('blur', () => { const v = parseMoney(el); el.value = v ? v.toLocaleString('en-US') : '0'; calc(); });
@@ -416,7 +416,7 @@
       if (isSSTB) return 0;                          // service business: deduction gone
       ded = Math.min(0.20 * qbi, 0.50 * w2wages);    // capped at 50% of W-2 wages
     } else {
-      const ratio = (tiBeforeQBI - lower) / range;   // 0 → 1 across the phase-in band
+      const ratio = (tiBeforeQBI - lower) / range;   // 0 â 1 across the phase-in band
       if (isSSTB) {
         const appl = 1 - ratio;                      // applicable percentage of QBI / wages
         const tentative = 0.20 * (appl * qbi);
@@ -516,11 +516,11 @@
 
   // calc() is the "glue" that runs on every input change. It does three things in order:
   //   (1) READ the numbers off the page, (2) COMPUTE by calling model(), (3) WRITE results back.
-  // None of the tax math lives here — that's all in model() and its helpers above.
+  // None of the tax math lives here â that's all in model() and its helpers above.
   function calc() {
     // ---- (1) READ: pull the current inputs off the page ----
-    const profit = parseMoney($('profit'));     // strips "$" and commas → a number
-    const pct    = parseInt($('salaryPct').value, 10);  // the salary slider, 20–80
+    const profit = parseMoney($('profit'));     // strips "$" and commas â a number
+    const pct    = parseInt($('salaryPct').value, 10);  // the salary slider, 20â80
     const opt    = readOpts();                  // costs + state assumptions, bundled into one object
 
     // ---- (2) COMPUTE: one call runs BOTH the LLC and S Corp scenarios ----
@@ -541,17 +541,17 @@
 
     // the big hero number + its plain-English explanation
     const hero = $('heroSavings');
-    hero.textContent = fmtS(r.netSavings);              // fmtS adds a "−" sign if negative
+    hero.textContent = fmtS(r.netSavings);              // fmtS adds a "â" sign if negative
     hero.classList.toggle('negative', r.netSavings < 0); // turns it red when it's a loss
     if (profit === 0) $('heroNote').textContent = 'Enter a profit amount to see the estimate.';
-    else if (r.netSavings > 0) $('heroNote').textContent = 'After federal income tax, the QBI deduction, state tax, payroll and the extra return, an S Corp election could keep about ' + fmt(r.netSavings) + ' in the owner’s pocket each year.';
+    else if (r.netSavings > 0) $('heroNote').textContent = 'After federal income tax, the QBI deduction, state tax, payroll and the extra return, an S Corp election could keep about ' + fmt(r.netSavings) + ' in the ownerâs pocket each year.';
     else $('heroNote').textContent = 'At this profit level the costs and tax offsets outweigh the payroll savings. The election usually pays off once profit climbs above the break-even point below.';
 
     // break-even: re-run the model at many profit levels to find where savings first turn positive
     const be = findBreakeven(pct, filing, opt);
     if (be === null) $('breakevenMain').innerHTML = 'No break-even within range at these assumptions.';
     else {
-      const here = profit >= be ? ' Your scenario (' + fmt(profit) + ') is <b>above</b> break-even — the election pays off.' : ' Your scenario (' + fmt(profit) + ') is <b>below</b> break-even.';
+      const here = profit >= be ? ' Your scenario (' + fmt(profit) + ') is <b>above</b> break-even â the election pays off.' : ' Your scenario (' + fmt(profit) + ') is <b>below</b> break-even.';
       $('breakevenMain').innerHTML = 'Break-even: the S Corp starts saving money at about <b>' + fmt(be) + '</b> of profit.' + here;
     }
 
@@ -559,15 +559,15 @@
     const maxTax = Math.max(r.llcTotal, r.scorpTotal, 1);  // the "1" guards against divide-by-zero
     $('barLLC').style.width = (r.llcTotal/maxTax*100) + '%';
     $('barScorp').style.width = (r.scorpTotal/maxTax*100) + '%';
-    $('barLLCval').textContent = 'LLC · ' + fmt(r.llcTotal);
-    $('barScorpval').textContent = 'S Corp · ' + fmt(r.scorpTotal);
+    $('barLLCval').textContent = 'LLC Â· ' + fmt(r.llcTotal);
+    $('barScorpval').textContent = 'S Corp Â· ' + fmt(r.scorpTotal);
 
     // the two detail columns (LLC on the left, S Corp on the right)
     $('llcTotal').innerHTML = fmt(r.llcTotal) + ' <small>total tax</small>';
     $('llcSE').textContent = fmt(r.llcSE);
     $('llcInc').textContent = fmt(r.llcIncomeTax);
     $('llcState').textContent = fmt(r.llcState);
-    $('llcQBI').textContent = '−' + fmt(r.llcQBIded);
+    $('llcQBI').textContent = 'â' + fmt(r.llcQBIded);
     $('scorpTotal').innerHTML = fmt(r.scorpTotal) + ' <small>total tax</small>';
     $('scorpSE').textContent = fmt(r.scorpSE);
     $('scorpInc').textContent = fmt(r.scorpIncomeTax);
@@ -576,7 +576,7 @@
     $('llcStateRow').classList.toggle('hide', !hasState);   // hide state line if no state set
     $('scorpStateRow').classList.toggle('hide', !hasState);
 
-    // the reconciled breakdown: payroll saved + income-tax delta + state delta − costs = net
+    // the reconciled breakdown: payroll saved + income-tax delta + state delta â costs = net
     $('payrollSaved').textContent = fmt(r.payrollSaved);
     $('incomeDiff').textContent = fmtS(r.incomeDiff);
     $('incomeRow').classList.toggle('subtract', r.incomeDiff < 0);  // red if it eats into savings
@@ -584,7 +584,7 @@
     $('stateRow').style.display = hasState ? '' : 'none';
     $('stateDiff').textContent = fmtS(r.stateDiff);
     $('stateRow').classList.toggle('subtract', r.stateDiff < 0);
-    $('costs').textContent = '−' + fmt(r.compliance);
+    $('costs').textContent = 'â' + fmt(r.compliance);
     const net = $('netSavings'); net.textContent = fmtS(r.netSavings); net.classList.toggle('negative', r.netSavings < 0);
 
     // retirement panel: Solo 401(k) capacity under each structure (informational, not in the net)
@@ -596,7 +596,7 @@
     $('scorp401kEmp').textContent = fmt(r.scorp401kEmp);
     const diff401 = r.llc401kTotal - r.scorp401kTotal;  // who can stash more?
     if (Math.abs(diff401) < 500) $('retireNote').textContent = 'At this salary the retirement capacity is similar under both structures.';
-    else if (diff401 > 0) $('retireNote').innerHTML = 'The LLC allows about <b>' + fmt(diff401) + '</b> more in retirement contributions here. Raising the S Corp salary increases its 401(k) room — but reduces the payroll-tax savings. It’s a balance worth modeling with the client.';
+    else if (diff401 > 0) $('retireNote').innerHTML = 'The LLC allows about <b>' + fmt(diff401) + '</b> more in retirement contributions here. Raising the S Corp salary increases its 401(k) room â but reduces the payroll-tax savings. Itâs a balance worth modeling with the client.';
     else $('retireNote').innerHTML = 'The S Corp allows about <b>' + fmt(-diff401) + '</b> more retirement room at this salary level.';
 
     // high-income QBI note: show it only once taxable income crosses the wage-limit threshold
@@ -611,7 +611,7 @@
     const firm = $('firmName').value.trim(), client = $('clientName').value.trim(), contact = $('contact').value.trim();
     $('firmline').textContent = firm ? 'Prepared by ' + firm : '';
     $('preparedFor').textContent = client ? 'Prepared for: ' + client : '';
-    $('footerContact').innerHTML = contact ? '<span class="contact">' + contact + '</span> · ' : '';
+    $('footerContact').innerHTML = contact ? '<span class="contact">' + contact + '</span> Â· ' : '';
     $('markText').textContent = firm ? (firm.split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase() || 'S') : 'S';
   }
 
