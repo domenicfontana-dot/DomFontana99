@@ -3,649 +3,117 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>S Corp Savings Estimator â LLC vs. S Corporation</title>
+<title>The Fontana Group — Client Tools &amp; Resources</title>
+<meta name="description" content="Self-service tax tools and IRS resources from The Fontana Group: S Corp savings estimator, quarterly estimated-tax calculator, and a guided IRS self-service center." />
 <style>
   :root {
     --navy: #0f2942; --navy-2: #16385c; --teal: #1ab7a8; --teal-dark: #128577;
-    --green: #2bb673; --amber: #f2a900; --red: #e2574c; --ink: #1d2b36;
-    --muted: #6b7c8a; --line: #e4eaee; --bg: #f4f7f9; --card: #ffffff;
+    --green: #2bb673; --amber: #f2a900; --ink: #1d2b36; --muted: #6b7c8a;
+    --line: #e4eaee; --bg: #f4f7f9; --card: #ffffff;
     --shadow: 0 10px 30px rgba(15, 41, 66, 0.10); --radius: 16px;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  a { color: var(--teal-dark); }
 
-  header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, var(--teal-dark) 140%); color: #fff; padding: 30px 24px 24px; }
-  .header-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand .mark { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, var(--teal), var(--green)); display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #fff; box-shadow: 0 6px 16px rgba(26,183,168,0.4); overflow: hidden; }
-  header h1 { font-size: 21px; margin: 0; font-weight: 700; letter-spacing: 0.2px; }
-  header p.sub { margin: 2px 0 0; color: #b8cee0; font-size: 13px; }
-  header .firmline { margin: 2px 0 0; color: #9fd9cf; font-size: 12.5px; font-weight: 600; }
-  .badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; color: #dcebf4; white-space: nowrap; }
-  .badge b { color: #fff; }
+  header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, var(--teal-dark) 140%); color: #fff; padding: 34px 24px 30px; }
+  .header-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .header-inner img { height: 58px; width: auto; display: block; }
+  header h1 { font-size: 23px; margin: 0; font-weight: 700; letter-spacing: 0.2px; }
+  header p.sub { margin: 3px 0 0; color: #b8cee0; font-size: 14px; max-width: 640px; }
 
-  .wrap { max-width: 1080px; margin: -14px auto 40px; padding: 0 24px; }
-  .grid { display: grid; grid-template-columns: 380px 1fr; gap: 22px; align-items: start; }
-  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 22px 24px; }
-  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 0 0 16px; font-weight: 700; }
+  .wrap { max-width: 1080px; margin: -16px auto 48px; padding: 0 24px; }
 
-  .field { margin-bottom: 18px; }
-  .field label { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 7px; }
-  .field label .hint { font-weight: 500; color: var(--muted); font-size: 12px; }
-  .money-input { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 12px; background: #fbfdfe; transition: border-color .15s, box-shadow .15s; }
-  .money-input:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(26,183,168,0.15); }
-  .money-input .sym { color: var(--muted); font-weight: 600; }
-  .money-input input { border: 0; outline: 0; background: transparent; padding: 12px 8px; font-size: 16px; width: 100%; color: var(--ink); font-weight: 600; }
+  .intro { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 22px; }
+  .intro h2 { margin: 0 0 6px; font-size: 17px; }
+  .intro p { margin: 0; color: var(--muted); font-size: 14px; }
 
-  .toggle { display: flex; gap: 8px; }
-  .toggle button { flex: 1; padding: 10px; border: 1.5px solid var(--line); background: #fbfdfe; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .15s; }
-  .toggle button.active { border-color: var(--teal); background: rgba(26,183,168,0.1); color: var(--teal-dark); }
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 880px) { .tools { grid-template-columns: 1fr; } }
+  .tool { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 22px 20px; display: flex; flex-direction: column; text-decoration: none; color: inherit; border: 1.5px solid transparent; transition: transform .12s, box-shadow .15s, border-color .15s; }
+  .tool:hover { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(15,41,66,0.16); border-color: rgba(26,183,168,0.4); }
+  .tool .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; background: linear-gradient(135deg, var(--teal), var(--green)); color: #fff; }
+  .tool h3 { margin: 0 0 6px; font-size: 16px; }
+  .tool p { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; flex: 1; }
+  .tool .go { font-size: 13px; font-weight: 700; color: var(--teal-dark); }
 
-  select.text-input { appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%236b7c8a' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 30px; }
+  .resources { margin-top: 26px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; }
+  .resources h2 { margin: 0 0 4px; font-size: 16px; }
+  .resources .sub { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; }
+  .dates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 720px) { .dates { grid-template-columns: 1fr 1fr; } }
+  .date { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fbfdfe; }
+  .date .q { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--teal-dark); }
+  .date .d { font-size: 15px; font-weight: 800; margin-top: 3px; }
+  .date .n { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
-  .slider-row { display:flex; align-items:center; gap: 12px; }
-  input[type="range"] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 6px; background: var(--line); flex: 1; outline: none; }
-  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--teal); border: 3px solid #fff; cursor: pointer; box-shadow: 0 2px 6px rgba(15,41,66,0.25); }
-  input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--teal); border: 3px solid #fff; cursor: pointer; }
-  .pct-pill { min-width: 56px; text-align: center; font-weight: 700; font-size: 14px; color: var(--teal-dark); background: rgba(26,183,168,0.12); padding: 5px 4px; border-radius: 8px; }
-  .salary-readout { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
-  .salary-readout b { color: var(--ink); }
-  .salary-warn { font-size: 11.5px; color: var(--amber); margin-top: 5px; font-weight: 600; display: none; }
-  .salary-warn.show { display: block; color: #b9800a; }
-
-  details.adv { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 14px; }
-  details.adv summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--teal-dark); list-style: none; display: flex; align-items: center; gap: 6px; }
-  details.adv summary::-webkit-details-marker { display: none; }
-  details.adv summary::before { content: "â"; font-size: 13px; }
-  details.adv[open] summary { margin-bottom: 14px; }
-  .small-field { margin-bottom: 13px; }
-  .small-field label { font-size: 12.5px; font-weight: 600; display: block; margin-bottom: 6px; color: var(--ink); }
-  .small-money { padding: 0 10px; }
-  .small-money input { padding: 9px 6px; font-size: 14px; }
-  .text-input { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 11px; font-size: 14px; background: #fbfdfe; color: var(--ink); outline: none; transition: border-color .15s, box-shadow .15s; font-family: inherit; }
-  .text-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(26,183,168,0.15); }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .section-sub { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); font-weight: 700; margin: 16px 0 10px; }
-
-  .hero { background: linear-gradient(135deg, #0f2942, #155e54); color: #fff; border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; position: relative; overflow: hidden; }
-  .hero::after { content:""; position:absolute; right:-30px; top:-30px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(43,182,115,0.35), transparent 70%); }
-  .hero .eyebrow { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #9fd9cf; margin: 0 0 4px; font-weight: 700; }
-  .hero .big { font-size: 46px; font-weight: 800; letter-spacing: -1px; line-height: 1.05; }
-  .hero .big.negative { color: #ffd0cb; }
-  .hero .peryear { font-size: 15px; color: #cfe9e3; margin-left: 6px; font-weight: 600; }
-  .hero .note { font-size: 13px; color: #bcd6ea; margin-top: 8px; max-width: 92%; }
-
-  .breakeven { display: flex; align-items: center; gap: 12px; background: linear-gradient(90deg, rgba(242,169,0,0.12), rgba(242,169,0,0.04)); border: 1px solid rgba(242,169,0,0.35); border-radius: 12px; padding: 12px 16px; margin-bottom: 22px; font-size: 13.5px; }
-  .breakeven .be-icon { width: 34px; height: 34px; border-radius: 9px; flex: none; background: rgba(242,169,0,0.18); color: #b9800a; display: grid; place-items: center; font-size: 17px; }
-  .breakeven b { color: var(--ink); }
-  .breakeven .be-sub { color: var(--muted); font-size: 12px; }
-
-  .hi-warn { display: none; font-size: 12.5px; line-height: 1.5; color: #155e54; background: rgba(26,183,168,0.08); border: 1px solid rgba(26,183,168,0.3); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
-  .hi-warn.show { display: block; }
-  .hi-warn b { color: var(--teal-dark); }
-
-  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
-  @media (max-width: 520px){ .compare { grid-template-columns: 1fr; } }
-  .col { border: 1.5px solid var(--line); border-radius: 12px; padding: 16px; }
-  .col.llc { background: #fcfdfe; }
-  .col.scorp { border-color: rgba(26,183,168,0.4); background: linear-gradient(180deg, #f4fbfa, #ffffff); }
-  .col .tag { display:inline-block; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
-  .col.llc .tag { background: #eef3f6; color: var(--muted); }
-  .col.scorp .tag { background: rgba(26,183,168,0.15); color: var(--teal-dark); }
-  .col .total { font-size: 25px; font-weight: 800; color: var(--ink); }
-  .col .total small { font-size: 12px; color: var(--muted); font-weight: 600; display:block; margin-top: 1px; }
-  .lines { margin-top: 12px; font-size: 13px; }
-  .lines .ln { display:flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed var(--line); }
-  .lines .ln:last-child { border-bottom: 0; }
-  .lines .ln span:first-child { color: var(--muted); }
-  .lines .ln span:last-child { font-weight: 700; }
-  .lines .ln.good span:last-child { color: var(--green); }
-  .lines .ln.hide { display: none; }
-
-  .barwrap { margin: 6px 0 18px; }
-  .barwrap .bar-label { display:flex; justify-content: space-between; font-size: 12.5px; font-weight:600; margin-bottom: 5px; }
-  .bar-track { height: 26px; background: #eef3f6; border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
-  .bar-fill { height: 100%; border-radius: 8px; transition: width .6s cubic-bezier(.2,.8,.2,1); display:flex; align-items:center; }
-  .bar-fill.llc { background: linear-gradient(90deg, #8aa0b0, #6b7c8a); }
-  .bar-fill.scorp { background: linear-gradient(90deg, var(--teal), var(--green)); }
-  .bar-fill .val { color:#fff; font-size: 12px; font-weight: 700; padding-left: 10px; white-space: nowrap; }
-
-  .breakdown { background: #fbfdfe; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-  .breakdown .row { display:flex; justify-content: space-between; align-items:center; padding: 9px 0; font-size: 13.5px; border-bottom: 1px solid var(--line); }
-  .breakdown .row:last-child { border-bottom: 0; }
-  .breakdown .row .lbl { color: var(--ink); }
-  .breakdown .row .lbl small { display:block; color: var(--muted); font-size: 11.5px; font-weight: 500; }
-  .breakdown .row .amt { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .breakdown .row.subtract .amt { color: var(--red); }
-  .breakdown .row.total { border-top: 2px solid var(--ink); margin-top: 6px; padding-top: 12px; }
-  .breakdown .row.total .lbl { font-weight: 800; font-size: 15px; }
-  .breakdown .row.total .amt { font-weight: 800; font-size: 17px; color: var(--green); }
-  .breakdown .row.total .amt.negative { color: var(--red); }
-
-  /* retirement panel */
-  .retire { margin-top: 22px; border: 1.5px solid rgba(26,183,168,0.3); border-radius: 12px; padding: 16px 18px; background: linear-gradient(180deg,#f7fcfb,#fff); }
-  .retire h3 { margin: 0 0 4px; font-size: 14px; color: var(--ink); }
-  .retire .sub { font-size: 12px; color: var(--muted); margin: 0 0 14px; }
-  .retire-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media (max-width: 520px){ .retire-grid { grid-template-columns: 1fr; } }
-  .retire-box { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background:#fff; }
-  .retire-box .rb-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin-bottom: 8px; }
-  .retire-box .rb-big { font-size: 22px; font-weight: 800; color: var(--ink); }
-  .retire-box .rb-big small { font-size: 11px; color: var(--muted); font-weight: 600; display:block; }
-  .retire-box .rb-line { font-size: 12px; color: var(--muted); margin-top: 8px; display:flex; justify-content: space-between; }
-  .retire-box .rb-line b { color: var(--ink); }
-  .retire-note { font-size: 11.5px; color: #b9800a; background: rgba(242,169,0,0.08); border:1px solid rgba(242,169,0,0.25); border-radius: 8px; padding: 9px 12px; margin-top: 12px; }
-
-  .disclaimer { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 18px; padding: 14px 16px; background: #fbfdfe; border: 1px solid var(--line); border-radius: 10px; }
+  .disclaimer { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 22px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
   .disclaimer b { color: var(--ink); }
-  .prepared-for { display: none; }
-  footer { text-align:center; font-size: 12px; color: var(--muted); padding: 8px 0 32px; }
+  footer { text-align: center; font-size: 12.5px; color: var(--muted); padding: 8px 0 36px; }
   footer .contact { color: var(--ink); font-weight: 600; }
-  .print-btn { background: var(--teal); color:#fff; border:0; border-radius: 10px; padding: 11px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 14px rgba(26,183,168,0.35); transition: transform .1s, background .15s; }
-  .print-btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
-  .results-head { display:flex; justify-content: space-between; align-items:center; margin-bottom: 16px; }
-  .results-head h2 { margin: 0; }
-
-  @media print {
-    .input-card, .print-btn, .badge { display: none !important; }
-    .grid { grid-template-columns: 1fr; }
-    body { background: #fff; }
-    .card { box-shadow: none; border: 1px solid var(--line); }
-    header, .hero, .bar-fill, .col.scorp, .retire { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .prepared-for { display: block; }
-  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="header-inner">
-    <div class="brand">
-      <img src="fontana-group-logo.png" alt="The Fontana Group" style="height:54px;width:auto;display:block;" />
-      <div>
-        <h1>S&nbsp;Corp Savings&nbsp;Estimator</h1>
-        <p class="sub">Sole-member LLC&nbsp;&rarr;&nbsp;S&nbsp;Corporation election&nbsp;&middot;&nbsp;total-tax comparison</p>
-      </div>
-    <div class="badge">2025 figures Â· SS wage base <b>$176,100</b></div>
+    <img src="fontana-group-logo.png" alt="The Fontana Group" />
+    <div>
+      <h1>Client Tools &amp; Resources</h1>
+      <p class="sub">Self-service estimators and IRS guides from The Fontana Group — built to help you plan, pay, and track your taxes with confidence.</p>
+    </div>
   </div>
 </header>
 
 <div class="wrap">
-  <div class="grid">
 
-    <!-- ============ INPUTS ============ -->
-    <div class="card input-card">
-      <h2>Your numbers</h2>
+  <div class="intro">
+    <h2>What would you like to do?</h2>
+    <p>These tools are free to use, run entirely in your browser, and never send your numbers anywhere. They're educational estimates — for filing or planning decisions, talk with us.</p>
+  </div>
 
-      <div class="field">
-        <label>Filing status</label>
-        <div class="toggle" id="filingToggle">
-          <button data-status="single" class="active">Single</button>
-          <button data-status="mfj">Married filing jointly</button>
-        </div>
-      </div>
+  <div class="tools">
+    <a class="tool" href="estimated-tax-calculator.html">
+      <div class="ico">📅</div>
+      <h3>Estimated Tax Calculator</h3>
+      <p>Self-employed or have income without withholding? Estimate your 2026 quarterly payments, hit the IRS "safe harbor," and see exactly how and when to pay.</p>
+      <span class="go">Plan my quarterly payments →</span>
+    </a>
 
-      <div class="field">
-        <label>Business type <span class="hint">affects QBI at higher income</span></label>
-        <div class="toggle" id="sstbToggle">
-          <button data-sstb="0" class="active">Non-service</button>
-          <button data-sstb="1">Service (SSTB)</button>
-        </div>
-      </div>
+    <a class="tool" href="irs-self-service.html">
+      <div class="ico">🔎</div>
+      <h3>IRS Self-Service Center</h3>
+      <p>"Where's my refund?" "Did they process my return?" "How do I pay a balance?" Jump straight to the right official IRS tool, with what you'll need on hand.</p>
+      <span class="go">Check status &amp; make payments →</span>
+    </a>
 
-      <div class="field">
-        <label for="profit">Net business profit <span class="hint">before owner pay</span></label>
-        <div class="money-input"><span class="sym">$</span><input type="text" id="profit" inputmode="numeric" value="150,000" /></div>
-      </div>
+    <a class="tool" href="s-corp-estimator.html">
+      <div class="ico">📊</div>
+      <h3>S Corp Savings Estimator</h3>
+      <p>See the potential payroll-tax savings of electing S Corporation status for your LLC — net of real compliance costs, income tax, QBI, and state tax.</p>
+      <span class="go">Compare LLC vs. S Corp →</span>
+    </a>
+  </div>
 
-      <div class="field">
-        <label for="salaryPct">Reasonable salary <span class="hint" id="salaryPctHint">40% of profit</span></label>
-        <div class="slider-row">
-          <input type="range" id="salaryPct" min="20" max="80" step="1" value="40" />
-          <div class="pct-pill" id="salaryPctPill">40%</div>
-        </div>
-        <div class="salary-readout">W-2 wages: <b id="salaryDollars">$60,000</b> &nbsp;Â·&nbsp; Distributions: <b id="distrDollars">$90,000</b></div>
-        <div class="salary-warn" id="salaryWarn">â  A very low salary increases IRS audit risk â the wage must be reasonable for the work performed.</div>
-      </div>
-
-      <div class="field">
-        <label for="state">State</label>
-        <select class="text-input" id="state">
-          <option value="none">No state income tax (TX, FL, WAâ¦)</option>
-          <option value="ca">California</option>
-          <option value="ny">New York</option>
-          <option value="il">Illinois</option>
-          <option value="pa">Pennsylvania</option>
-          <option value="custom">Customâ¦</option>
-        </select>
-      </div>
-
-      <details class="adv">
-        <summary>Branding, state &amp; S Corp costs</summary>
-
-        <div class="section-sub">Branding</div>
-        <div class="small-field"><label for="firmName">Your firm name</label><input type="text" class="text-input" id="firmName" placeholder="e.g. Fontana Advisory Group" /></div>
-        <div class="small-field"><label for="clientName">Prepared for (client)</label><input type="text" class="text-input" id="clientName" placeholder="e.g. Jane's Design Studio LLC" /></div>
-        <div class="small-field"><label for="contact">Contact line (shown on print)</label><input type="text" class="text-input" id="contact" placeholder="e.g. you@firm.com Â· (555) 123-4567" /></div>
-
-        <div class="section-sub">State tax assumptions</div>
-        <div class="two-col">
-          <div class="small-field"><label for="stateRate">Personal income tax (effective %)</label><div class="money-input small-money"><input type="text" id="stateRate" inputmode="decimal" value="0" /><span class="sym">%</span></div></div>
-          <div class="small-field"><label for="entityRate">S Corp entity tax (%)</label><div class="money-input small-money"><input type="text" id="entityRate" inputmode="decimal" value="0" /><span class="sym">%</span></div></div>
-        </div>
-        <div class="two-col">
-          <div class="small-field"><label for="entityMin">S Corp min. franchise tax</label><div class="money-input small-money"><span class="sym">$</span><input type="text" id="entityMin" inputmode="numeric" value="0" /></div></div>
-          <div class="small-field"><label for="llcFee">LLC state fee / franchise</label><div class="money-input small-money"><span class="sym">$</span><input type="text" id="llcFee" inputmode="numeric" value="0" /></div></div>
-        </div>
-
-        <div class="section-sub">S Corp compliance costs</div>
-        <div class="small-field"><label for="payroll">Payroll service (annual)</label><div class="money-input small-money"><span class="sym">$</span><input type="text" id="payroll" inputmode="numeric" value="800" /></div></div>
-        <div class="small-field"><label for="taxprep">Extra tax prep â 1120-S (annual)</label><div class="money-input small-money"><span class="sym">$</span><input type="text" id="taxprep" inputmode="numeric" value="1,200" /></div></div>
-      </details>
-    </div>
-
-    <!-- ============ RESULTS ============ -->
-    <div class="card">
-      <div class="results-head">
-        <h2>Estimated annual benefit</h2>
-        <button class="print-btn" onclick="window.print()">â Print / Save PDF</button>
-      </div>
-
-      <p class="prepared-for" id="preparedFor"></p>
-
-      <div class="hero">
-        <p class="eyebrow">Potential net savings (after income, state tax &amp; costs)</p>
-        <div><span class="big" id="heroSavings">$0</span><span class="peryear">/ year</span></div>
-        <p class="note" id="heroNote"></p>
-      </div>
-
-      <div class="hi-warn" id="hiWarn">
-        <b>QBI wage limits are now in play.</b> Above <span id="hiWarnThresh">$197,300</span> of taxable income the 20% QBI deduction
-        is capped at 50% of the business's W-2 wages<span id="hiWarnSSTB"></span>. A sole-prop LLC pays itself no W-2 wages, so its
-        deduction shrinks â while the S Corp's salary <i>counts</i> as wages and preserves more of it. This is modeled in the
-        numbers below and often makes the S Corp <b>more</b> favorable at higher income.
-      </div>
-
-      <div class="breakeven">
-        <div class="be-icon">â¤´</div>
-        <div>
-          <div id="breakevenMain"></div>
-          <div class="be-sub">Below this, payroll &amp; filing costs outweigh the tax savings â at your current salary % and assumptions.</div>
-        </div>
-      </div>
-
-      <div class="barwrap">
-        <div class="bar-label"><span>Total tax burden (payroll + federal + state)</span><span></span></div>
-        <div class="bar-track"><div class="bar-fill llc" id="barLLC" style="width:0%"><span class="val" id="barLLCval"></span></div></div>
-        <div class="bar-track"><div class="bar-fill scorp" id="barScorp" style="width:0%"><span class="val" id="barScorpval"></span></div></div>
-      </div>
-
-      <div class="compare">
-        <div class="col llc">
-          <span class="tag">Sole-member LLC</span>
-          <div class="total" id="llcTotal">$0 <small>total tax</small></div>
-          <div class="lines">
-            <div class="ln"><span>Self-employment tax</span><span id="llcSE">$0</span></div>
-            <div class="ln"><span>Federal income tax</span><span id="llcInc">$0</span></div>
-            <div class="ln" id="llcStateRow"><span>State tax</span><span id="llcState">$0</span></div>
-            <div class="ln"><span>QBI deduction</span><span id="llcQBI">$0</span></div>
-          </div>
-        </div>
-        <div class="col scorp">
-          <span class="tag">S Corporation</span>
-          <div class="total" id="scorpTotal">$0 <small>total tax</small></div>
-          <div class="lines">
-            <div class="ln"><span>FICA on salary</span><span id="scorpSE">$0</span></div>
-            <div class="ln"><span>Federal income tax</span><span id="scorpInc">$0</span></div>
-            <div class="ln" id="scorpStateRow"><span>State tax (incl. entity)</span><span id="scorpState">$0</span></div>
-            <div class="ln good"><span>Distributions (no FICA)</span><span id="scorpDistr">$0</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="breakdown">
-        <div class="row"><div class="lbl">Payroll-tax saved<small>SE tax avoided on distributions</small></div><div class="amt" id="payrollSaved">$0</div></div>
-        <div class="row" id="incomeRow"><div class="lbl">Income-tax difference<small id="incomeSub">change in federal income tax</small></div><div class="amt" id="incomeDiff">$0</div></div>
-        <div class="row" id="stateRow"><div class="lbl">State-tax difference<small id="stateSub">incl. S Corp entity / franchise tax</small></div><div class="amt" id="stateDiff">$0</div></div>
-        <div class="row subtract"><div class="lbl">Less: S Corp compliance costs<small>payroll service + 1120-S prep</small></div><div class="amt" id="costs">â$0</div></div>
-        <div class="row total"><div class="lbl">Net annual savings</div><div class="amt" id="netSavings">$0</div></div>
-      </div>
-
-      <!-- retirement -->
-      <div class="retire">
-        <h3>Retirement leverage â Solo 401(k) capacity</h3>
-        <p class="sub">A lower salary saves payroll tax but <b>shrinks</b> how much an S Corp can contribute (employer share is capped at 25% of wages). The LLC's employer contribution is based on net profit.</p>
-        <div class="retire-grid">
-          <div class="retire-box">
-            <div class="rb-tag">Sole-member LLC</div>
-            <div class="rb-big" id="llc401kTotal">$0<small>max total contribution</small></div>
-            <div class="rb-line"><span>Employee deferral</span><b id="llc401kDef">$0</b></div>
-            <div class="rb-line"><span>Employer (â20% of net)</span><b id="llc401kEmp">$0</b></div>
-          </div>
-          <div class="retire-box">
-            <div class="rb-tag">S Corporation</div>
-            <div class="rb-big" id="scorp401kTotal">$0<small>max total contribution</small></div>
-            <div class="rb-line"><span>Employee deferral</span><b id="scorp401kDef">$0</b></div>
-            <div class="rb-line"><span>Employer (25% of salary)</span><b id="scorp401kEmp">$0</b></div>
-          </div>
-        </div>
-        <div class="retire-note" id="retireNote"></div>
-      </div>
-
-      <div class="disclaimer">
-        <b>How this works:</b> A sole-member LLC pays 15.3% self-employment (SE) tax on <b>all</b> profit. An S Corp splits profit into a
-        <b>reasonable W-2 salary</b> (subject to FICA) and <b>distributions</b> (no FICA). This tool models federal income tax with the
-        20% QBI deduction, optional state income/entity tax, payroll &amp; filing costs, and your Solo 401(k) capacity under each structure.
-        The income-tax line often slightly <i>offsets</i> the payroll savings because the LLC earns a larger QBI and Â½-SE-tax deduction.<br><br>
-        <b>Estimate only.</b> Uses 2025 rates and the standard deduction, and assumes the business is the household's only income. State figures are
-        simplified flat effective rates. It simplifies the QBI wage/SSTB limits that apply above <span id="qbiThreshNote">$197,300</span> of taxable income
-        and the 0.9% additional Medicare surtax. The IRS requires the salary be <b>reasonable</b> for the work performed. Not tax or legal advice â
-        confirm with a qualified CPA before electing.
-      </div>
+  <div class="resources">
+    <h2>2026 estimated-tax deadlines</h2>
+    <p class="sub">Quarterly payments for the 2026 tax year. Mark your calendar — late payments can trigger an underpayment penalty.</p>
+    <div class="dates">
+      <div class="date"><div class="q">Q1 · 2026</div><div class="d">Apr 15, 2026</div><div class="n">Jan 1 – Mar 31</div></div>
+      <div class="date"><div class="q">Q2 · 2026</div><div class="d">Jun 15, 2026</div><div class="n">Apr 1 – May 31</div></div>
+      <div class="date"><div class="q">Q3 · 2026</div><div class="d">Sep 15, 2026</div><div class="n">Jun 1 – Aug 31</div></div>
+      <div class="date"><div class="q">Q4 · 2026</div><div class="d">Jan 15, 2027</div><div class="n">Sep 1 – Dec 31</div></div>
     </div>
   </div>
 
+  <div class="disclaimer">
+    <b>Not tax or legal advice.</b> These calculators provide simplified estimates using published 2026 federal figures and assume the standard deduction. They omit some situations (alternative minimum tax, the 0.9% additional Medicare surtax, most state nuances, multi-income households). Confirm any number with The Fontana Group before acting on it.
+  </div>
+
   <footer>
-    <span id="footerContact"></span>
-    <div>Estimates based on 2025 IRS figures Â· client-education tool</div>
+    <div><span class="contact">The Fontana Group</span> · client-education tools</div>
   </footer>
 </div>
 
-<script>
-  // ---------- 2025 constants ----------
-  const SS_WAGE_BASE = 176100, SS_RATE = 0.124, MED_RATE = 0.029, SE_FACTOR = 0.9235, EMPLOYER_FICA = 0.0765;
-  const DEFERRAL_LIMIT = 23500, TOTAL_401K_LIMIT = 70000; // 2025, under age 50
-  const BRACKETS = {
-    single: [[0,.10],[11925,.12],[48475,.22],[103350,.24],[197300,.32],[250525,.35],[626350,.37]],
-    mfj:    [[0,.10],[23850,.12],[96950,.22],[206700,.24],[394600,.32],[501050,.35],[751600,.37]]
-  };
-  const STD_DEDUCTION = { single: 15000, mfj: 30000 };
-  const QBI_THRESHOLD = { single: 197300, mfj: 394600 };
-
-  // state presets: [personal effective %, entity tax %, entity min $, llc fee $]
-  const STATE_PRESETS = {
-    none:   [0,    0,    0,    0],
-    ca:     [9.3,  1.5,  800,  800],   // CA: 1.5% S-corp tax ($800 min); LLC also $800 + fee
-    ny:     [6.85, 0,    25,   25],
-    il:     [4.95, 1.5,  0,    0],     // IL personal property replacement tax 1.5% on S-corp income
-    pa:     [3.07, 0,      0,     0],    // PA: 3.07% flat income tax; no entity-level tax
-    custom: null
-  };
-
-  const QBI_PHASE_RANGE = { single: 50000, mfj: 100000 }; // width of the phase-in band above the threshold
-
-  let filing = 'single';
-  let sstb = false;        // is this a "specified service trade or business"?
-
-  const $ = id => document.getElementById(id);
-  const fmt  = n => '$' + Math.round(n).toLocaleString('en-US');
-  const fmtS = n => (n < 0 ? 'â' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
-  const parseMoney = el => { const v = parseFloat(String(el.value).replace(/[^0-9.]/g, '')); return isNaN(v) ? 0 : v; };
-  function attachMoneyFormat(el) {
-    el.addEventListener('blur', () => { const v = parseMoney(el); el.value = v ? v.toLocaleString('en-US') : '0'; calc(); });
-    el.addEventListener('input', calc);
-  }
-  function attachNum(el){ el.addEventListener('input', calc); }
-
-  function bracketTax(ti, status) {
-    if (ti <= 0) return 0;
-    const b = BRACKETS[status]; let tax = 0;
-    for (let i = 0; i < b.length; i++) {
-      const floor = b[i][0], rate = b[i][1], ceil = (i + 1 < b.length) ? b[i+1][0] : Infinity;
-      if (ti > floor) tax += (Math.min(ti, ceil) - floor) * rate; else break;
-    }
-    return tax;
-  }
-
-  // Section 199A QBI deduction with W-2 wage limit and SSTB phase-out.
-  //   qbi          = qualified business income (K-1 / Schedule C profit)
-  //   w2wages      = W-2 wages the business pays (sole prop = 0; S corp = salary)
-  //   tiBeforeQBI  = taxable income before the QBI deduction (after standard deduction)
-  function qbiDeduction(qbi, w2wages, tiBeforeQBI, isSSTB, status) {
-    if (qbi <= 0 || tiBeforeQBI <= 0) return 0;
-    const lower = QBI_THRESHOLD[status];
-    const range = QBI_PHASE_RANGE[status];
-    const upper = lower + range;
-    const overallCap = 0.20 * tiBeforeQBI;          // can't exceed 20% of taxable income
-    let ded;
-
-    if (tiBeforeQBI <= lower) {
-      ded = 0.20 * qbi;                              // fully allowed, no wage limit
-    } else if (tiBeforeQBI >= upper) {
-      if (isSSTB) return 0;                          // service business: deduction gone
-      ded = Math.min(0.20 * qbi, 0.50 * w2wages);    // capped at 50% of W-2 wages
-    } else {
-      const ratio = (tiBeforeQBI - lower) / range;   // 0 â 1 across the phase-in band
-      if (isSSTB) {
-        const appl = 1 - ratio;                      // applicable percentage of QBI / wages
-        const tentative = 0.20 * (appl * qbi);
-        const wageLimit = 0.50 * (appl * w2wages);
-        ded = tentative - (tentative - Math.min(tentative, wageLimit)) * ratio;
-      } else {
-        const tentative = 0.20 * qbi;
-        const wageLimit = 0.50 * w2wages;
-        ded = tentative - (tentative - Math.min(tentative, wageLimit)) * ratio;
-      }
-    }
-    return Math.min(ded, overallCap);
-  }
-
-  function model(profit, pct, status, opt) {
-    const std = STD_DEDUCTION[status];
-    const salary = Math.min(profit * pct / 100, profit);
-    const distributions = Math.max(profit - salary, 0);
-
-    // --- LLC ---
-    const llcSEbase = profit * SE_FACTOR;
-    const llcSE = Math.min(llcSEbase, SS_WAGE_BASE) * SS_RATE + llcSEbase * MED_RATE;
-    const halfSE = llcSE / 2;
-    const llcPreQBI  = Math.max(profit - halfSE - std, 0);
-    const llcQBIded  = qbiDeduction(Math.max(profit - halfSE, 0), 0, llcPreQBI, opt.sstb, status); // sole prop pays no W-2
-    const llcTaxable = Math.max(llcPreQBI - llcQBIded, 0);
-    const llcIncomeTax = bracketTax(llcTaxable, status);
-    const llcStateBase = Math.max(profit - halfSE, 0);
-    const llcState = llcStateBase * (opt.stateRate/100) + opt.llcFee;
-    const llcTotal = llcSE + llcIncomeTax + llcState;
-
-    // --- S Corp ---
-    const scorpSE = Math.min(salary, SS_WAGE_BASE) * SS_RATE + salary * MED_RATE;
-    const employerHalf = salary * EMPLOYER_FICA;
-    const passThrough = Math.max(profit - salary - employerHalf, 0);
-    const scorpPreQBI = Math.max(salary + passThrough - std, 0);
-    const scorpQBIded = qbiDeduction(passThrough, salary, scorpPreQBI, opt.sstb, status); // S corp's salary counts as W-2 wages
-    const scorpTaxable = Math.max(scorpPreQBI - scorpQBIded, 0);
-    const scorpIncomeTax = bracketTax(scorpTaxable, status);
-    const scorpStateBase = salary + passThrough;
-    const entityTax = Math.max(passThrough * (opt.entityRate/100), opt.entityMin);
-    const scorpState = scorpStateBase * (opt.stateRate/100) + entityTax;
-    const scorpTotal = scorpSE + scorpIncomeTax + scorpState;
-
-    // --- retirement (Solo 401k) ---
-    const llc401kEmp   = 0.20 * Math.max(profit - halfSE, 0);
-    const llc401kDef   = Math.min(DEFERRAL_LIMIT, Math.max(salaryProxyForLLC(profit), 0)); // deferral limited by earned income
-    const llc401kTotal = Math.min(llc401kDef + llc401kEmp, TOTAL_401K_LIMIT);
-    const scorp401kEmp   = 0.25 * salary;
-    const scorp401kDef   = Math.min(DEFERRAL_LIMIT, salary);
-    const scorp401kTotal = Math.min(scorp401kDef + scorp401kEmp, TOTAL_401K_LIMIT);
-
-    const compliance = opt.payroll + opt.taxprep;
-    const payrollSaved = llcSE - scorpSE;
-    const incomeDiff = llcIncomeTax - scorpIncomeTax;
-    const stateDiff = llcState - scorpState;
-    const netSavings = llcTotal - scorpTotal - compliance;
-
-    return {
-      salary, distributions,
-      llcSE, llcIncomeTax, llcState, llcQBIded, llcTotal,
-      scorpSE, scorpIncomeTax, scorpState, entityTax, scorpTotal,
-      compliance, payrollSaved, incomeDiff, stateDiff, netSavings,
-      llc401kEmp, llc401kDef, llc401kTotal, scorp401kEmp, scorp401kDef, scorp401kTotal,
-      llcTaxable, scorpTaxable
-    };
-  }
-  // LLC owner can defer up to the deferral limit against net earnings (simplified: cap by net profit)
-  function salaryProxyForLLC(profit){ return Math.min(DEFERRAL_LIMIT, profit); }
-
-  function readOpts() {
-    return {
-      payroll:   parseMoney($('payroll')),
-      taxprep:   parseMoney($('taxprep')),
-      stateRate: parseMoney($('stateRate')),
-      entityRate:parseMoney($('entityRate')),
-      entityMin: parseMoney($('entityMin')),
-      llcFee:    parseMoney($('llcFee')),
-      sstb:      sstb
-    };
-  }
-
-  function findBreakeven(pct, status, opt) {
-    let prev = null;
-    for (let p = 5000; p <= 1500000; p += 2500) {
-      const net = model(p, pct, status, opt).netSavings;
-      if (net >= 0) {
-        if (prev === null) return p;
-        let lo = prev, hi = p;
-        for (let k = 0; k < 18; k++) { const mid = (lo+hi)/2; if (model(mid,pct,status,opt).netSavings >= 0) hi = mid; else lo = mid; }
-        return hi;
-      }
-      prev = p;
-    }
-    return null;
-  }
-
-  // calc() is the "glue" that runs on every input change. It does three things in order:
-  //   (1) READ the numbers off the page, (2) COMPUTE by calling model(), (3) WRITE results back.
-  // None of the tax math lives here â that's all in model() and its helpers above.
-  function calc() {
-    // ---- (1) READ: pull the current inputs off the page ----
-    const profit = parseMoney($('profit'));     // strips "$" and commas â a number
-    const pct    = parseInt($('salaryPct').value, 10);  // the salary slider, 20â80
-    const opt    = readOpts();                  // costs + state assumptions, bundled into one object
-
-    // ---- (2) COMPUTE: one call runs BOTH the LLC and S Corp scenarios ----
-    const r = model(profit, pct, filing, opt);  // r holds every number we need to display
-
-    // do any state assumptions exist? (controls whether we show the state rows at all)
-    const hasState = opt.stateRate > 0 || opt.entityRate > 0 || opt.entityMin > 0 || opt.llcFee > 0;
-
-    // ---- (3) WRITE: everything below just pushes numbers from r back into the HTML ----
-
-    // salary slider read-out (e.g. "40% of profit", "$60,000" wages)
-    $('salaryPctPill').textContent = pct + '%';
-    $('salaryPctHint').textContent = pct + '% of profit';
-    $('salaryDollars').textContent = fmt(r.salary);
-    $('distrDollars').textContent  = fmt(r.distributions);
-    // nudge the user if the salary looks unreasonably low (IRS audit risk)
-    $('salaryWarn').classList.toggle('show', pct < 30 && profit > 0);
-
-    // the big hero number + its plain-English explanation
-    const hero = $('heroSavings');
-    hero.textContent = fmtS(r.netSavings);              // fmtS adds a "â" sign if negative
-    hero.classList.toggle('negative', r.netSavings < 0); // turns it red when it's a loss
-    if (profit === 0) $('heroNote').textContent = 'Enter a profit amount to see the estimate.';
-    else if (r.netSavings > 0) $('heroNote').textContent = 'After federal income tax, the QBI deduction, state tax, payroll and the extra return, an S Corp election could keep about ' + fmt(r.netSavings) + ' in the ownerâs pocket each year.';
-    else $('heroNote').textContent = 'At this profit level the costs and tax offsets outweigh the payroll savings. The election usually pays off once profit climbs above the break-even point below.';
-
-    // break-even: re-run the model at many profit levels to find where savings first turn positive
-    const be = findBreakeven(pct, filing, opt);
-    if (be === null) $('breakevenMain').innerHTML = 'No break-even within range at these assumptions.';
-    else {
-      const here = profit >= be ? ' Your scenario (' + fmt(profit) + ') is <b>above</b> break-even â the election pays off.' : ' Your scenario (' + fmt(profit) + ') is <b>below</b> break-even.';
-      $('breakevenMain').innerHTML = 'Break-even: the S Corp starts saving money at about <b>' + fmt(be) + '</b> of profit.' + here;
-    }
-
-    // the two comparison bars: width is each total tax as a % of the larger of the two
-    const maxTax = Math.max(r.llcTotal, r.scorpTotal, 1);  // the "1" guards against divide-by-zero
-    $('barLLC').style.width = (r.llcTotal/maxTax*100) + '%';
-    $('barScorp').style.width = (r.scorpTotal/maxTax*100) + '%';
-    $('barLLCval').textContent = 'LLC Â· ' + fmt(r.llcTotal);
-    $('barScorpval').textContent = 'S Corp Â· ' + fmt(r.scorpTotal);
-
-    // the two detail columns (LLC on the left, S Corp on the right)
-    $('llcTotal').innerHTML = fmt(r.llcTotal) + ' <small>total tax</small>';
-    $('llcSE').textContent = fmt(r.llcSE);
-    $('llcInc').textContent = fmt(r.llcIncomeTax);
-    $('llcState').textContent = fmt(r.llcState);
-    $('llcQBI').textContent = 'â' + fmt(r.llcQBIded);
-    $('scorpTotal').innerHTML = fmt(r.scorpTotal) + ' <small>total tax</small>';
-    $('scorpSE').textContent = fmt(r.scorpSE);
-    $('scorpInc').textContent = fmt(r.scorpIncomeTax);
-    $('scorpState').textContent = fmt(r.scorpState);
-    $('scorpDistr').textContent = fmt(r.distributions);
-    $('llcStateRow').classList.toggle('hide', !hasState);   // hide state line if no state set
-    $('scorpStateRow').classList.toggle('hide', !hasState);
-
-    // the reconciled breakdown: payroll saved + income-tax delta + state delta â costs = net
-    $('payrollSaved').textContent = fmt(r.payrollSaved);
-    $('incomeDiff').textContent = fmtS(r.incomeDiff);
-    $('incomeRow').classList.toggle('subtract', r.incomeDiff < 0);  // red if it eats into savings
-    $('incomeSub').textContent = r.incomeDiff < 0 ? 'S Corp pays slightly more income tax (smaller QBI deduction)' : 'S Corp also lowers income tax';
-    $('stateRow').style.display = hasState ? '' : 'none';
-    $('stateDiff').textContent = fmtS(r.stateDiff);
-    $('stateRow').classList.toggle('subtract', r.stateDiff < 0);
-    $('costs').textContent = 'â' + fmt(r.compliance);
-    const net = $('netSavings'); net.textContent = fmtS(r.netSavings); net.classList.toggle('negative', r.netSavings < 0);
-
-    // retirement panel: Solo 401(k) capacity under each structure (informational, not in the net)
-    $('llc401kTotal').innerHTML   = fmt(r.llc401kTotal) + '<small>max total contribution</small>';
-    $('llc401kDef').textContent   = fmt(r.llc401kDef);
-    $('llc401kEmp').textContent   = fmt(r.llc401kEmp);
-    $('scorp401kTotal').innerHTML = fmt(r.scorp401kTotal) + '<small>max total contribution</small>';
-    $('scorp401kDef').textContent = fmt(r.scorp401kDef);
-    $('scorp401kEmp').textContent = fmt(r.scorp401kEmp);
-    const diff401 = r.llc401kTotal - r.scorp401kTotal;  // who can stash more?
-    if (Math.abs(diff401) < 500) $('retireNote').textContent = 'At this salary the retirement capacity is similar under both structures.';
-    else if (diff401 > 0) $('retireNote').innerHTML = 'The LLC allows about <b>' + fmt(diff401) + '</b> more in retirement contributions here. Raising the S Corp salary increases its 401(k) room â but reduces the payroll-tax savings. Itâs a balance worth modeling with the client.';
-    else $('retireNote').innerHTML = 'The S Corp allows about <b>' + fmt(-diff401) + '</b> more retirement room at this salary level.';
-
-    // high-income QBI note: show it only once taxable income crosses the wage-limit threshold
-    $('qbiThreshNote').textContent = fmt(QBI_THRESHOLD[filing]);
-    const overThreshold = Math.max(r.llcTaxable, r.scorpTaxable) > QBI_THRESHOLD[filing];
-    $('hiWarn').classList.toggle('show', overThreshold && profit > 0);
-    $('hiWarnThresh').textContent = fmt(QBI_THRESHOLD[filing]);
-    $('hiWarnSSTB').textContent = sstb ? ' and, for a service (SSTB) business, phases out entirely' : '';
-  }
-
-  function updateBranding() {
-    const firm = $('firmName').value.trim(), client = $('clientName').value.trim(), contact = $('contact').value.trim();
-    $('firmline').textContent = firm ? 'Prepared by ' + firm : '';
-    $('preparedFor').textContent = client ? 'Prepared for: ' + client : '';
-    $('footerContact').innerHTML = contact ? '<span class="contact">' + contact + '</span> Â· ' : '';
-    $('markText').textContent = firm ? (firm.split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase() || 'S') : 'S';
-  }
-
-  function applyStatePreset(key) {
-    const p = STATE_PRESETS[key];
-    const editable = (key === 'custom');
-    ['stateRate','entityRate','entityMin','llcFee'].forEach(id => { $(id).readOnly = !editable && key !== 'custom' ? false : false; });
-    if (p) {
-      $('stateRate').value = p[0]; $('entityRate').value = p[1];
-      $('entityMin').value = p[2].toLocaleString('en-US'); $('llcFee').value = p[3].toLocaleString('en-US');
-    }
-    calc();
-  }
-
-  ['profit','payroll','taxprep','entityMin','llcFee'].forEach(id => attachMoneyFormat($(id)));
-  ['stateRate','entityRate'].forEach(id => attachNum($(id)));
-  $('salaryPct').addEventListener('input', calc);
-  ['firmName','clientName','contact'].forEach(id => $(id).addEventListener('input', updateBranding));
-  $('state').addEventListener('change', e => applyStatePreset(e.target.value));
-  $('filingToggle').addEventListener('click', e => {
-    const btn = e.target.closest('button'); if (!btn) return;
-    filing = btn.dataset.status;
-    [...$('filingToggle').children].forEach(b => b.classList.toggle('active', b === btn));
-    calc();
-  });
-  $('sstbToggle').addEventListener('click', e => {
-    const btn = e.target.closest('button'); if (!btn) return;
-    sstb = btn.dataset.sstb === '1';
-    [...$('sstbToggle').children].forEach(b => b.classList.toggle('active', b === btn));
-    calc();
-  });
-
-  updateBranding();
-  calc();
-</script>
 </body>
 </html>

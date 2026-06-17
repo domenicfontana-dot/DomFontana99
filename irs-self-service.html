@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IRS Self-Service Center — Refunds, Status &amp; Payments · The Fontana Group</title>
+<meta name="description" content="Check your refund, track an amended return, see if the IRS processed your forms, view your account, and make payments — links straight to the official IRS tools." />
+<style>
+  :root {
+    --navy: #0f2942; --navy-2: #16385c; --teal: #1ab7a8; --teal-dark: #128577;
+    --green: #2bb673; --amber: #f2a900; --red: #e2574c; --ink: #1d2b36;
+    --muted: #6b7c8a; --line: #e4eaee; --bg: #f4f7f9; --card: #ffffff;
+    --shadow: 0 10px 30px rgba(15, 41, 66, 0.10); --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+  a { color: var(--teal-dark); }
+
+  header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, var(--teal-dark) 140%); color: #fff; padding: 30px 24px 24px; }
+  .header-inner { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { height: 54px; width: auto; display: block; }
+  header h1 { font-size: 21px; margin: 0; font-weight: 700; }
+  header p.sub { margin: 2px 0 0; color: #b8cee0; font-size: 13px; }
+  .badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; color: #dcebf4; white-space: nowrap; }
+  .badge a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 1000px; margin: -14px auto 44px; padding: 0 24px; }
+
+  .lead { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 24px; margin-bottom: 22px; font-size: 14px; color: var(--muted); }
+  .lead b { color: var(--ink); }
+
+  .item { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 18px; display: grid; grid-template-columns: 52px 1fr; gap: 18px; align-items: start; }
+  .item .ico { width: 52px; height: 52px; border-radius: 13px; display: grid; place-items: center; font-size: 24px; background: linear-gradient(135deg, var(--teal), var(--green)); color: #fff; }
+  .item h2 { margin: 0 0 4px; font-size: 17px; }
+  .item .q { color: var(--muted); font-size: 13px; font-style: italic; margin: 0 0 12px; }
+  .item p { margin: 0 0 12px; font-size: 13.5px; }
+  .item .need { background: #fbfdfe; border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; font-size: 12.5px; color: var(--ink); margin: 0 0 14px; }
+  .item .need b { color: var(--teal-dark); }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 10px; }
+  .btn:hover { background: var(--teal-dark); }
+  .btn.alt { background: #eef3f6; color: var(--teal-dark); }
+  .timing { display: inline-block; font-size: 11.5px; font-weight: 700; color: #b9800a; background: rgba(242,169,0,0.12); border: 1px solid rgba(242,169,0,0.3); border-radius: 999px; padding: 3px 10px; margin-bottom: 12px; }
+
+  .scam { background: linear-gradient(180deg, rgba(226,87,76,0.07), #fff); border: 1.5px solid rgba(226,87,76,0.35); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 18px; }
+  .scam h2 { margin: 0 0 8px; font-size: 16px; color: #b53a30; }
+  .scam ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .scam li { margin-bottom: 6px; }
+
+  .phones { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 24px; }
+  .phones h2 { margin: 0 0 12px; font-size: 16px; }
+  .phones .prow { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .phones .prow:last-child { border-bottom: 0; }
+  .phones .prow b { font-variant-numeric: tabular-nums; }
+
+  .disclaimer { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 20px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .disclaimer b { color: var(--ink); }
+  footer { text-align:center; font-size: 12px; color: var(--muted); padding: 8px 0 32px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <a href="index.html" aria-label="The Fontana Group — all tools"><img src="fontana-group-logo.png" alt="The Fontana Group" /></a>
+      <div>
+        <h1>IRS Self-Service Center</h1>
+        <p class="sub">Check status, track forms &amp; make payments — direct to the official IRS tools</p>
+      </div>
+    </div>
+    <div class="badge"><a href="index.html">&larr; All tools</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="lead">
+    Most questions — <b>"Where's my refund?"</b>, <b>"Did they get my return?"</b>, <b>"How do I pay what I owe?"</b> — you can answer yourself in a couple of minutes. Each card below sends you to the <b>official IRS tool</b> (always <b>irs.gov</b>) and tells you what to have ready. Bookmark this page.
+  </div>
+
+  <!-- Refund -->
+  <div class="item">
+    <div class="ico">💸</div>
+    <div>
+      <h2>Where's my refund?</h2>
+      <p class="q">"I filed — when is my money coming?"</p>
+      <span class="timing">Updates daily · most e-filed refunds in ~21 days</span>
+      <p>Track your federal refund from return received → approved → sent. Status appears within 24 hours of e-filing (up to 4 weeks for paper).</p>
+      <div class="need">You'll need: <b>Social Security number</b>, <b>filing status</b>, and the <b>exact refund amount</b> on your return.</div>
+      <div class="btnrow">
+        <a class="btn" href="https://www.irs.gov/refunds" target="_blank" rel="noopener">Where's My Refund?</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Amended -->
+  <div class="item">
+    <div class="ico">📝</div>
+    <div>
+      <h2>Where's my amended return?</h2>
+      <p class="q">"We had to fix something on a return I already filed."</p>
+      <span class="timing">Appears ~3 weeks after filing · processing up to 16+ weeks</span>
+      <p>Track a Form 1040-X (amended return) through received → adjusted → completed. These take much longer than an original return, so check before calling.</p>
+      <div class="need">You'll need: <b>Social Security number</b>, <b>date of birth</b>, and <b>ZIP code</b>.</div>
+      <div class="btnrow">
+        <a class="btn" href="https://www.irs.gov/filing/wheres-my-amended-return" target="_blank" rel="noopener">Where's My Amended Return?</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Did they process it -->
+  <div class="item">
+    <div class="ico">✅</div>
+    <div>
+      <h2>Did the IRS receive &amp; process my return or forms?</h2>
+      <p class="q">"I sent it in — did it actually go through?"</p>
+      <p>Your <b>IRS Online Account</b> is the fastest way to confirm what the IRS has on file: processed returns, posted payments, balances, and any notices. A <b>tax-account transcript</b> shows the return as "processed" and lists adjustments — useful for loans, mortgages, or financial aid (FAFSA).</p>
+      <div class="need">Need a transcript for a lender or aid form? Order a <b>Return</b> or <b>Tax Account</b> transcript — they're free and instant online.</div>
+      <div class="btnrow">
+        <a class="btn" href="https://www.irs.gov/payments/online-account-for-individuals" target="_blank" rel="noopener">My IRS Online Account</a>
+        <a class="btn alt" href="https://www.irs.gov/individuals/get-transcript" target="_blank" rel="noopener">Get Transcript</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Make a payment -->
+  <div class="item">
+    <div class="ico">🏦</div>
+    <div>
+      <h2>Make a payment or set up a plan</h2>
+      <p class="q">"I owe — what's the cheapest, safest way to pay?"</p>
+      <p><b>IRS Direct Pay</b> is free directly from your bank account (no account needed). For <b>quarterly estimated taxes</b>, choose reason "Estimated Tax" and apply it to <b>Form 1040-ES</b>. Businesses paying payroll or corporate tax use <b>EFTPS</b>. Can't pay in full? You may qualify to set up a payment plan online.</p>
+      <div class="need">Estimating your quarterly amount first? Use our <a href="estimated-tax-calculator.html"><b>Estimated Tax Calculator</b></a>.</div>
+      <div class="btnrow">
+        <a class="btn" href="https://www.irs.gov/payments/direct-pay" target="_blank" rel="noopener">IRS Direct Pay</a>
+        <a class="btn alt" href="https://www.eftps.gov" target="_blank" rel="noopener">EFTPS (business)</a>
+        <a class="btn alt" href="https://www.irs.gov/payments/online-payment-agreement-application" target="_blank" rel="noopener">Set up a payment plan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notice / ID verify -->
+  <div class="item">
+    <div class="ico">📬</div>
+    <div>
+      <h2>I got an IRS letter or need to verify my identity</h2>
+      <p class="q">"There's a notice in the mail and I'm not sure it's real."</p>
+      <p>Every genuine IRS notice has a code in the top or bottom corner (e.g., <b>CP2000</b>, <b>5071C</b>). Look it up on the IRS notice page to see exactly what it means and your options. Some letters ask you to verify your identity before a refund is released — do that at the official ID verification site.</p>
+      <div class="btnrow">
+        <a class="btn" href="https://www.irs.gov/individuals/understanding-your-irs-notice-or-letter" target="_blank" rel="noopener">Understand my notice</a>
+        <a class="btn alt" href="https://www.irs.gov/identity-theft-fraud-scams/identity-verification-for-irs-letter-recipients" target="_blank" rel="noopener">Verify my identity</a>
+      </div>
+      <p style="margin-top:12px;font-size:13px;"><b>Send us a copy.</b> If you receive any IRS notice, the safest move is to forward it to The Fontana Group before you respond — we'll tell you whether it needs action.</p>
+    </div>
+  </div>
+
+  <!-- Scam warning -->
+  <div class="scam">
+    <h2>⚠ Before you act on any "IRS" contact</h2>
+    <ul>
+      <li>The IRS <b>initiates contact by mail</b> — not by phone call, text, or email demanding immediate payment.</li>
+      <li>It will <b>never</b> ask for gift cards, wire transfers, or cryptocurrency, and won't threaten to send police.</li>
+      <li>Only type your information on sites that start with <b>https://www.irs.gov</b>. When in doubt, don't click a link — type irs.gov yourself.</li>
+      <li>Unsure if something is legitimate? <b>Forward it to us first.</b> A two-minute check beats a costly mistake.</li>
+    </ul>
+  </div>
+
+  <!-- Phones -->
+  <div class="phones">
+    <h2>Official IRS phone numbers</h2>
+    <div class="prow"><span>Individual taxpayers</span><b>800-829-1040</b></div>
+    <div class="prow"><span>Refund hotline (automated)</span><b>800-829-1954</b></div>
+    <div class="prow"><span>Amended return status</span><b>866-464-2050</b></div>
+    <div class="prow"><span>Businesses</span><b>800-829-4933</b></div>
+    <div class="prow"><span>Report a tax scam / phishing</span><b>phishing@irs.gov</b></div>
+  </div>
+
+  <div class="disclaimer">
+    <b>These links go to official IRS.gov tools;</b> The Fontana Group doesn't control or store anything you enter there. Processing times are IRS estimates and can vary, especially during peak filing season. This page is general information, not tax advice for your specific situation — when in doubt, reach out to us.
+  </div>
+
+  <footer>
+    <div>The Fontana Group · client self-service resources</div>
+  </footer>
+</div>
+
+</body>
+</html>

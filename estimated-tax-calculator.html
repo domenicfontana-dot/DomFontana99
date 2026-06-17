@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Estimated Tax Calculator — 2026 Quarterly Payments · The Fontana Group</title>
+<meta name="description" content="Estimate your 2026 federal quarterly estimated tax payments, meet the IRS safe harbor, and learn how to pay." />
+<style>
+  :root {
+    --navy: #0f2942; --navy-2: #16385c; --teal: #1ab7a8; --teal-dark: #128577;
+    --green: #2bb673; --amber: #f2a900; --red: #e2574c; --ink: #1d2b36;
+    --muted: #6b7c8a; --line: #e4eaee; --bg: #f4f7f9; --card: #ffffff;
+    --shadow: 0 10px 30px rgba(15, 41, 66, 0.10); --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  a { color: var(--teal-dark); }
+
+  header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, var(--teal-dark) 140%); color: #fff; padding: 30px 24px 24px; }
+  .header-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { height: 54px; width: auto; display: block; }
+  header h1 { font-size: 21px; margin: 0; font-weight: 700; }
+  header p.sub { margin: 2px 0 0; color: #b8cee0; font-size: 13px; }
+  .badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; color: #dcebf4; white-space: nowrap; }
+  .badge a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 1080px; margin: -14px auto 40px; padding: 0 24px; }
+  .grid { display: grid; grid-template-columns: 380px 1fr; gap: 22px; align-items: start; }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 22px 24px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 0 0 16px; font-weight: 700; }
+
+  .field { margin-bottom: 18px; }
+  .field label { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 7px; }
+  .field label .hint { font-weight: 500; color: var(--muted); font-size: 12px; }
+  .money-input { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 12px; background: #fbfdfe; transition: border-color .15s, box-shadow .15s; }
+  .money-input:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(26,183,168,0.15); }
+  .money-input .sym { color: var(--muted); font-weight: 600; }
+  .money-input input { border: 0; outline: 0; background: transparent; padding: 12px 8px; font-size: 16px; width: 100%; color: var(--ink); font-weight: 600; }
+
+  .toggle { display: flex; gap: 8px; }
+  .toggle button { flex: 1; padding: 10px; border: 1.5px solid var(--line); background: #fbfdfe; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .15s; }
+  .toggle button.active { border-color: var(--teal); background: rgba(26,183,168,0.1); color: var(--teal-dark); }
+
+  .check { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--ink); margin-top: 4px; cursor: pointer; }
+  .check input { margin-top: 3px; }
+  .check span small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 500; }
+
+  details.adv { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 14px; }
+  details.adv summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--teal-dark); list-style: none; }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::before { content: "⚙ "; }
+  details.adv[open] summary { margin-bottom: 14px; }
+  .small-field { margin-bottom: 13px; }
+  .small-field label { font-size: 12.5px; font-weight: 600; display: block; margin-bottom: 6px; color: var(--ink); }
+  .small-money input { padding: 9px 6px; font-size: 14px; }
+
+  .hero { background: linear-gradient(135deg, #0f2942, #155e54); color: #fff; border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; position: relative; overflow: hidden; }
+  .hero::after { content:""; position:absolute; right:-30px; top:-30px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(43,182,115,0.35), transparent 70%); }
+  .hero .eyebrow { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #9fd9cf; margin: 0 0 4px; font-weight: 700; }
+  .hero .big { font-size: 44px; font-weight: 800; letter-spacing: -1px; line-height: 1.05; }
+  .hero .peryear { font-size: 15px; color: #cfe9e3; margin-left: 6px; font-weight: 600; }
+  .hero .note { font-size: 13px; color: #bcd6ea; margin-top: 8px; max-width: 94%; }
+
+  .quarters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 560px) { .quarters { grid-template-columns: 1fr 1fr; } }
+  .qtr { border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; background: #fbfdfe; position: relative; }
+  .qtr.next { border-color: var(--teal); background: linear-gradient(180deg,#f4fbfa,#fff); box-shadow: 0 0 0 3px rgba(26,183,168,0.12); }
+  .qtr.past { opacity: .6; }
+  .qtr .ql { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--teal-dark); }
+  .qtr .qd { font-size: 12.5px; color: var(--muted); margin: 2px 0 8px; }
+  .qtr .qa { font-size: 20px; font-weight: 800; }
+  .qtr .pill { position: absolute; top: 11px; right: 11px; font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; padding: 3px 7px; border-radius: 999px; }
+  .qtr.next .pill { background: var(--teal); color: #fff; }
+  .qtr.past .pill { background: #eef3f6; color: var(--muted); }
+
+  .breakdown { background: #fbfdfe; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .breakdown .row { display:flex; justify-content: space-between; align-items:center; padding: 9px 0; font-size: 13.5px; border-bottom: 1px solid var(--line); }
+  .breakdown .row:last-child { border-bottom: 0; }
+  .breakdown .row .lbl { color: var(--ink); }
+  .breakdown .row .lbl small { display:block; color: var(--muted); font-size: 11.5px; font-weight: 500; }
+  .breakdown .row .amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .breakdown .row.subtract .amt { color: var(--red); }
+  .breakdown .row.total { border-top: 2px solid var(--ink); margin-top: 6px; padding-top: 12px; }
+  .breakdown .row.total .lbl { font-weight: 800; font-size: 15px; }
+  .breakdown .row.total .amt { font-weight: 800; font-size: 17px; color: var(--teal-dark); }
+
+  .safe { display: flex; gap: 12px; background: rgba(26,183,168,0.08); border: 1px solid rgba(26,183,168,0.3); border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; font-size: 13px; line-height: 1.5; }
+  .safe .be-icon { width: 32px; height: 32px; border-radius: 9px; flex: none; background: rgba(26,183,168,0.16); color: var(--teal-dark); display: grid; place-items: center; font-size: 16px; }
+  .safe b { color: var(--ink); }
+
+  .howto { border: 1.5px solid rgba(242,169,0,0.35); border-radius: 12px; padding: 16px 18px; background: linear-gradient(180deg, rgba(242,169,0,0.06), #fff); margin-bottom: 8px; }
+  .howto h3 { margin: 0 0 10px; font-size: 14px; }
+  .howto ol { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink); }
+  .howto li { margin-bottom: 8px; }
+  .howto .pay-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .howto .pay-links a { flex: 1; min-width: 140px; text-align: center; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 12px; border-radius: 10px; }
+  .howto .pay-links a.alt { background: #eef3f6; color: var(--teal-dark); }
+
+  .disclaimer { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 18px; padding: 14px 16px; background: #fbfdfe; border: 1px solid var(--line); border-radius: 10px; }
+  .disclaimer b { color: var(--ink); }
+  footer { text-align:center; font-size: 12px; color: var(--muted); padding: 8px 0 32px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <a href="index.html" aria-label="The Fontana Group — all tools"><img src="fontana-group-logo.png" alt="The Fontana Group" /></a>
+      <div>
+        <h1>Estimated Tax Calculator</h1>
+        <p class="sub">2026 federal quarterly payments &middot; safe-harbor &amp; how to pay</p>
+      </div>
+    </div>
+    <div class="badge"><a href="index.html">&larr; All tools</a> &nbsp;·&nbsp; 2026 figures</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+
+    <!-- ============ INPUTS ============ -->
+    <div class="card">
+      <h2>Your numbers</h2>
+
+      <div class="field">
+        <label>Filing status</label>
+        <div class="toggle" id="filingToggle">
+          <button data-status="single" class="active">Single</button>
+          <button data-status="mfj">Married filing jointly</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="seProfit">Self-employment net profit <span class="hint">1099 / Schedule&nbsp;C</span></label>
+        <div class="money-input"><span class="sym">$</span><input type="text" id="seProfit" inputmode="numeric" value="120,000" /></div>
+      </div>
+
+      <div class="field">
+        <label for="w2">W-2 wages <span class="hint">if any (you or spouse)</span></label>
+        <div class="money-input"><span class="sym">$</span><input type="text" id="w2" inputmode="numeric" value="0" /></div>
+      </div>
+
+      <div class="field">
+        <label for="otherInc">Other taxable income <span class="hint">interest, dividends…</span></label>
+        <div class="money-input"><span class="sym">$</span><input type="text" id="otherInc" inputmode="numeric" value="0" /></div>
+      </div>
+
+      <div class="field">
+        <label for="withheld">Federal tax already withheld <span class="hint">from W-2 / pensions</span></label>
+        <div class="money-input"><span class="sym">$</span><input type="text" id="withheld" inputmode="numeric" value="0" /></div>
+      </div>
+
+      <label class="check"><input type="checkbox" id="qbiOn" checked /><span>Apply the 20% QBI deduction<small>Most pass-through business income qualifies. Turn off if unsure.</small></span></label>
+
+      <details class="adv">
+        <summary>Prior-year safe harbor &amp; payments made</summary>
+        <div class="small-field"><label for="priorTax">2025 total tax (Form 1040, line 22)</label><div class="money-input small-money"><span class="sym">$</span><input type="text" id="priorTax" inputmode="numeric" value="0" /></div></div>
+        <div class="small-field"><label for="priorAGI">2025 adjusted gross income (AGI)</label><div class="money-input small-money"><span class="sym">$</span><input type="text" id="priorAGI" inputmode="numeric" value="0" /></div></div>
+        <div class="small-field"><label for="paid">2026 estimated payments already made</label><div class="money-input small-money"><span class="sym">$</span><input type="text" id="paid" inputmode="numeric" value="0" /></div></div>
+        <p style="font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.5;">The IRS won't penalize you if your payments + withholding cover the smaller of <b>90% of this year's tax</b> or <b>100% of last year's</b> (<b>110%</b> if your 2025 AGI was over $150,000). Filling these in lets the tool use the lower "safe-harbor" target.</p>
+      </details>
+    </div>
+
+    <!-- ============ RESULTS ============ -->
+    <div class="card">
+      <div class="hero">
+        <p class="eyebrow">Set aside for federal estimated taxes</p>
+        <div><span class="big" id="heroQuarter">$0</span><span class="peryear">per quarter</span></div>
+        <p class="note" id="heroNote"></p>
+      </div>
+
+      <div class="quarters" id="quarters"></div>
+
+      <div class="safe">
+        <div class="be-icon">🛟</div>
+        <div id="safeText"></div>
+      </div>
+
+      <div class="breakdown">
+        <div class="row"><div class="lbl">Self-employment tax<small>15.3% Social Security + Medicare on SE profit</small></div><div class="amt" id="seTax">$0</div></div>
+        <div class="row"><div class="lbl">Federal income tax<small id="incSub">after standard deduction &amp; QBI</small></div><div class="amt" id="incTax">$0</div></div>
+        <div class="row total"><div class="lbl">Projected 2026 total tax</div><div class="amt" id="totalTax">$0</div></div>
+      </div>
+
+      <div class="breakdown">
+        <div class="row"><div class="lbl">Required for the year<small id="reqSub">the lower of 90% current / safe-harbor prior</small></div><div class="amt" id="required">$0</div></div>
+        <div class="row subtract"><div class="lbl">Less: tax already withheld</div><div class="amt" id="lessWithheld">−$0</div></div>
+        <div class="row subtract"><div class="lbl">Less: estimated payments already made</div><div class="amt" id="lessPaid">−$0</div></div>
+        <div class="row total"><div class="lbl">Estimated payments still needed</div><div class="amt" id="stillNeeded">$0</div></div>
+      </div>
+
+      <div class="howto">
+        <h3>How to make the payment</h3>
+        <ol>
+          <li>Pay online directly to the IRS — it's free from a bank account and posts within a day or two.</li>
+          <li>Choose reason <b>"Estimated Tax"</b> and apply it to <b>Form 1040-ES, tax year 2026</b>.</li>
+          <li>Save the confirmation number — you'll report total payments made when you file.</li>
+        </ol>
+        <div class="pay-links">
+          <a href="https://www.irs.gov/payments/direct-pay" target="_blank" rel="noopener">IRS Direct Pay (bank acct)</a>
+          <a class="alt" href="https://www.eftps.gov" target="_blank" rel="noopener">EFTPS (business)</a>
+          <a class="alt" href="https://www.irs.gov/payments" target="_blank" rel="noopener">All payment options</a>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <b>Estimate only.</b> Uses 2026 federal figures and the standard deduction, and assumes the amounts entered are your full household income for the year. It coordinates the Social Security wage base across W-2 and self-employment income and includes the deductible half of SE tax. It does <b>not</b> model itemized deductions, credits, the 0.9% additional Medicare surtax, net investment income tax, the QBI wage/SSTB limits at higher incomes, or <b>any state estimated tax</b> — many states require separate quarterly payments. The safe-harbor calculation is only as good as the prior-year figures you enter. Not tax advice — confirm with The Fontana Group before paying.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>The Fontana Group · estimates based on 2026 IRS figures · client-education tool</div>
+  </footer>
+</div>
+
+<script>
+  // ---------- 2026 constants ----------
+  const SS_WAGE_BASE = 184500, SS_RATE = 0.124, MED_RATE = 0.029, SE_FACTOR = 0.9235;
+  const BRACKETS = {
+    single: [[0,.10],[12400,.12],[50400,.22],[105700,.24],[201775,.32],[256225,.35],[640600,.37]],
+    mfj:    [[0,.10],[24800,.12],[100800,.22],[211400,.24],[403550,.32],[512450,.35],[768700,.37]]
+  };
+  const STD_DEDUCTION = { single: 16100, mfj: 32200 };
+
+  // 2026 quarterly due dates (federal). Q4 of 2026 is paid in Jan 2027.
+  const DUE_DATES = [
+    { label: 'Q1', date: 'Apr 15, 2026', iso: '2026-04-15' },
+    { label: 'Q2', date: 'Jun 15, 2026', iso: '2026-06-15' },
+    { label: 'Q3', date: 'Sep 15, 2026', iso: '2026-09-15' },
+    { label: 'Q4', date: 'Jan 15, 2027', iso: '2027-01-15' }
+  ];
+
+  let filing = 'single';
+
+  const $ = id => document.getElementById(id);
+  const fmt  = n => '$' + Math.round(n).toLocaleString('en-US');
+  const parseMoney = el => { const v = parseFloat(String(el.value).replace(/[^0-9.]/g, '')); return isNaN(v) ? 0 : v; };
+  function attachMoneyFormat(el) {
+    el.addEventListener('blur', () => { const v = parseMoney(el); el.value = v ? v.toLocaleString('en-US') : '0'; calc(); });
+    el.addEventListener('input', calc);
+  }
+
+  function bracketTax(ti, status) {
+    if (ti <= 0) return 0;
+    const b = BRACKETS[status]; let tax = 0;
+    for (let i = 0; i < b.length; i++) {
+      const floor = b[i][0], rate = b[i][1], ceil = (i + 1 < b.length) ? b[i+1][0] : Infinity;
+      if (ti > floor) tax += (Math.min(ti, ceil) - floor) * rate; else break;
+    }
+    return tax;
+  }
+
+  // Project the full-year 2026 federal tax (income tax + self-employment tax).
+  function project(seProfit, w2, other, status, useQBI) {
+    const std = STD_DEDUCTION[status];
+
+    // --- self-employment tax ---
+    // SE tax applies to 92.35% of net profit. The 12.4% Social Security piece only
+    // applies up to the wage base, and W-2 wages already used some of that base.
+    const seBase = Math.max(seProfit, 0) * SE_FACTOR;
+    const ssRoom = Math.max(SS_WAGE_BASE - w2, 0);          // SS base left after W-2 wages
+    const seTax  = Math.min(seBase, ssRoom) * SS_RATE + seBase * MED_RATE;
+    const halfSE = seTax / 2;                                // deductible above-the-line
+
+    // --- income tax ---
+    const agi = w2 + Math.max(seProfit, 0) + Math.max(other, 0) - halfSE;
+    const preQBI = Math.max(agi - std, 0);
+    // Simplified QBI: 20% of SE profit (net of the ½-SE deduction), capped at 20% of
+    // taxable income before the deduction. Wage/SSTB limits at high income are ignored.
+    const qbiInc = Math.max(seProfit - halfSE, 0);
+    const qbiDed = useQBI ? Math.min(0.20 * qbiInc, 0.20 * preQBI) : 0;
+    const taxable = Math.max(preQBI - qbiDed, 0);
+    const incTax = bracketTax(taxable, status);
+
+    return { seTax, incTax, qbiDed, total: seTax + incTax };
+  }
+
+  function calc() {
+    // ---- READ ----
+    const seProfit = parseMoney($('seProfit'));
+    const w2       = parseMoney($('w2'));
+    const other    = parseMoney($('otherInc'));
+    const withheld = parseMoney($('withheld'));
+    const priorTax = parseMoney($('priorTax'));
+    const priorAGI = parseMoney($('priorAGI'));
+    const paid     = parseMoney($('paid'));
+    const useQBI   = $('qbiOn').checked;
+
+    // ---- COMPUTE ----
+    const r = project(seProfit, w2, other, filing, useQBI);
+
+    // Safe harbor: required annual = lesser of 90% of this year, or prior-year rule.
+    // Prior-year rule needs a prior tax figure; if none entered, fall back to 90%.
+    const ninety = 0.90 * r.total;
+    const priorFactor = priorAGI > 150000 ? 1.10 : 1.00;
+    const priorSafe = priorTax > 0 ? priorTax * priorFactor : null;
+    let required, basis;
+    if (priorSafe !== null && priorSafe < ninety) { required = priorSafe; basis = 'prior'; }
+    else { required = ninety; basis = 'current'; }
+
+    const stillNeeded = Math.max(required - withheld - paid, 0);
+
+    // Spread what's still owed across the quarterly deadlines that haven't passed yet.
+    const now = new Date();
+    const remaining = DUE_DATES.filter(q => new Date(q.iso + 'T23:59:59') >= now);
+    const perRemaining = remaining.length > 0 ? stillNeeded / remaining.length : 0;
+    // For display, a "level" per-quarter figure (the textbook 1/4 split).
+    const perQuarter = required > 0 ? Math.max(required - withheld, 0) / 4 : 0;
+
+    // ---- WRITE ----
+    $('heroQuarter').textContent = fmt(remaining.length ? perRemaining : perQuarter);
+    if (seProfit + w2 + other === 0) $('heroNote').textContent = 'Enter your expected 2026 income to see your quarterly payment.';
+    else if (stillNeeded === 0) $('heroNote').textContent = 'Your withholding and payments already cover the safe harbor — no additional estimated payments are required, though a balance may still be due at filing.';
+    else if (remaining.length === 0) $('heroNote').textContent = 'All 2026 deadlines have passed. Pay the remaining ' + fmt(stillNeeded) + ' as soon as possible to limit penalty and interest.';
+    else $('heroNote').textContent = 'Send about ' + fmt(perRemaining) + ' by each of the ' + remaining.length + ' remaining deadline' + (remaining.length > 1 ? 's' : '') + ' to cover the ' + fmt(stillNeeded) + ' you still owe for 2026.';
+
+    // quarter cards
+    $('quarters').innerHTML = DUE_DATES.map(q => {
+      const due = new Date(q.iso + 'T23:59:59');
+      const isPast = due < now;
+      const isNext = !isPast && due.getTime() === Math.min(...remaining.map(x => new Date(x.iso + 'T23:59:59').getTime()));
+      const amt = isPast ? perQuarter : perRemaining;
+      const cls = isPast ? 'past' : (isNext ? 'next' : '');
+      const pill = isPast ? '<span class="pill">Passed</span>' : (isNext ? '<span class="pill">Next</span>' : '');
+      return '<div class="qtr ' + cls + '">' + pill +
+             '<div class="ql">' + q.label + '</div>' +
+             '<div class="qd">' + q.date + '</div>' +
+             '<div class="qa">' + fmt(amt) + '</div></div>';
+    }).join('');
+
+    // safe-harbor explainer
+    if (priorSafe !== null) {
+      $('safeText').innerHTML = basis === 'prior'
+        ? 'Your <b>safe harbor</b> is the lower target here: ' + (priorFactor === 1.10 ? '110%' : '100%') + ' of your 2025 tax = <b>' + fmt(priorSafe) + '</b>. Paying that much over the year avoids an underpayment penalty even if you end up owing more.'
+        : 'Paying 90% of this year’s projected tax (<b>' + fmt(ninety) + '</b>) is your lowest penalty-free target — it’s below the ' + (priorFactor === 1.10 ? '110%' : '100%') + '-of-2025 safe harbor (' + fmt(priorSafe) + ').';
+    } else {
+      $('safeText').innerHTML = 'Targeting <b>90% of this year’s projected tax</b> (' + fmt(ninety) + ') keeps you penalty-free. Add your <b>2025 total tax &amp; AGI</b> under the prior-year section — the 100%/110% safe harbor is often a lower, easier target.';
+    }
+
+    // breakdown
+    $('seTax').textContent = fmt(r.seTax);
+    $('incTax').textContent = fmt(r.incTax);
+    $('incSub').textContent = useQBI && r.qbiDed > 0 ? 'after standard deduction & ' + fmt(r.qbiDed) + ' QBI deduction' : 'after the standard deduction';
+    $('totalTax').textContent = fmt(r.total);
+    $('required').textContent = fmt(required);
+    $('reqSub').textContent = basis === 'prior'
+      ? (priorFactor === 1.10 ? '110%' : '100%') + ' of 2025 tax (lower than 90% of 2026)'
+      : '90% of projected 2026 tax';
+    $('lessWithheld').textContent = '−' + fmt(withheld);
+    $('lessPaid').textContent = '−' + fmt(paid);
+    $('stillNeeded').textContent = fmt(stillNeeded);
+  }
+
+  ['seProfit','w2','otherInc','withheld','priorTax','priorAGI','paid'].forEach(id => attachMoneyFormat($(id)));
+  $('qbiOn').addEventListener('change', calc);
+  $('filingToggle').addEventListener('click', e => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    filing = btn.dataset.status;
+    [...$('filingToggle').children].forEach(b => b.classList.toggle('active', b === btn));
+    calc();
+  });
+
+  calc();
+</script>
+</body>
+</html>

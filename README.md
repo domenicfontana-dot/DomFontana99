@@ -1,38 +1,36 @@
-# S Corp Savings Estimator
+# The Fontana Group — Client Tools & Resources
 
-A single-page, client-ready web app that shows the potential **payroll-tax savings**
-of electing **S Corporation** status for a sole-member (single-member) LLC.
+A small set of single-page, client-ready web tools that let clients **self-serve**
+common tax questions. Everything is plain HTML/CSS/JS — no build step, no server,
+no data ever leaves the browser — so each file can be dropped straight onto a web
+host (e.g. GitHub Pages) or emailed as a standalone page.
 
-Enter a business's net profit, set a reasonable W-2 salary, and the tool compares:
+## The pages
 
-- **Sole-member LLC** — all profit hit with 15.3% self-employment (SE) tax
-- **S Corporation** — only the *salary* is subject to FICA; *distributions* are exempt
+| File | What it does |
+|---|---|
+| `index.html` | **Hub / landing page** — branded cards linking to every tool, plus the 2026 estimated-tax deadlines. |
+| `estimated-tax-calculator.html` | **Estimated Tax Calculator** — projects 2026 federal tax (self-employment + income tax + simplified QBI), applies the 90% / 100% / 110% **safe harbor**, splits the balance into quarterly payments with due dates, and shows **how to pay** (Direct Pay / EFTPS). |
+| `irs-self-service.html` | **IRS Self-Service Center** — guided links to the official IRS tools: *Where's My Refund*, *Where's My Amended Return*, *Online Account*, *Get Transcript*, *Direct Pay*, payment plans, notices/ID-verify — with what to have ready and a scam-awareness section. |
+| `s-corp-estimator.html` | **S Corp Savings Estimator** — payroll-tax savings of an S Corp election for a single-member LLC, net of compliance costs, income tax, full Section 199A QBI (W-2 wage limit + SSTB phase-out), state tax, and Solo 401(k) capacity. |
+| `fontana-group-logo.png` | Shared logo asset used by every page. |
 
-…then subtracts realistic S Corp compliance costs (payroll service, 1120-S prep,
-state fees) to show an honest **net annual savings** figure.
+## How to use / deploy
 
-## How to use it
+Open any file in a browser — no install or internet required (the only external
+calls are the IRS.gov links on the self-service page). To publish, host the repo
+root as a static site; `index.html` is the entry point.
 
-Just open `index.html` in any web browser — no install, no build, no internet
-required. Everything (math + styling) lives in that one file, so it's easy to
-email to a client or present on a screen. Use the **Print / Save PDF** button to
-hand off a clean one-pager.
+**GitHub Pages:** `.github/workflows/deploy.yml` auto-publishes the site on every
+push to `main`. One-time setup: repo **Settings → Pages → Source: "GitHub Actions."**
 
-## The assumptions (all editable in the app)
+## Tax figures
 
-| Assumption | Default | Notes |
-|---|---|---|
-| Tax year / SS wage base | 2025 · $176,100 | Drives the Social Security cap |
-| Reasonable salary | 40% of profit | Adjustable slider, 20%–80% |
-| Payroll service | $800 / yr | |
-| Extra tax prep (1120-S) | $1,200 / yr | |
-| State fees / franchise tax | $0 | e.g. set to $800 for CA |
+All calculators use published **2026** federal figures (brackets, $16,100 / $32,200
+standard deduction, $184,500 Social Security wage base, OBBBA-widened QBI thresholds).
+They intentionally simplify some areas to keep the headline numbers trustworthy and
+easy to explain — see each page's disclaimer for exactly what's omitted (AMT, the
+0.9% additional Medicare surtax, NIIT, most state rules, high-income QBI wage limits
+on the estimated-tax page, etc.).
 
-## What it intentionally leaves out
-
-To keep the headline number trustworthy and easy to explain, the tool focuses on
-SE/FICA tax — the well-understood S Corp benefit. It does **not** model federal/state
-income tax (roughly a wash between the two structures, aside from the QBI and
-½-SE-tax deductions), the 0.9% additional Medicare surtax, or state-specific rules.
-
-**Not tax or legal advice.** Estimates only — confirm with a qualified CPA before electing.
+**Not tax or legal advice.** Estimates only — confirm with The Fontana Group before acting.
